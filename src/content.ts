@@ -23,7 +23,7 @@ const uz = {
   },
   demo: {
     title: 'Mijoz har qadamni koʻradi',
-    text: 'Usta holatni oʻzgartiradi, mijoz shu zahoti Telegramda xabar oladi. Qoʻngʻiroq qilib soʻrash shart emas. Tugmani bosib koʻring.',
+    text: 'Usta holatni oʻzgartiradi, mijoz shu zahoti Telegramda xabar oladi. Qoʻngʻiroq qilib soʻrash shart emas: barcha buyurtmalari botda va saytda koʻrinadi. Tugmani bosib koʻring.',
     shop: 'Ustaxona ilovasi',
     chat: 'Mijozning Telegrami',
     bot: 'Ustaxona bot',
@@ -69,16 +69,30 @@ const uz = {
       phoneImage: 'phone-team',
       alt: 'Buyurtma sahifasi: ishlar, qismlar, muddat va kim qabul qilgani',
     },
+    {
+      title: 'Mijoz bahosi',
+      text: 'Buyurtma topshirilgach, mijoz botda 1 dan 5 gacha yulduz qoʻyadi va sababini yozadi. Har bir baho sizga botda keladi, oʻrtacha baho esa hisobotlarda.',
+      image: 'desk-reviews',
+      phoneImage: 'phone-reviews',
+      alt: 'Hisobotlar: oʻrtacha baho va soʻnggi sharhlar',
+    },
+    {
+      title: 'Qurilmaga yorliq',
+      text: 'Buyurtma raqami va mijoz bilan yorliqni chop etib, qurilmaga yopishtiring. Yorliq printeri uchun 58×40 yoki 40×30 mm.',
+      image: 'desk-label',
+      phoneImage: 'phone-order',
+      alt: 'Buyurtma sahifasi va chop etiladigan yorliq',
+    },
   ],
   phone: {
     title: 'Telefonda ham',
-    text: 'Kompyuter shart emas: ilova telefonda va Telegram ichida ishlaydi.',
+    text: 'Kompyuter shart emas: ilova telefon brauzerida ishlaydi va uni oddiy ilovadek oʻrnatsa boʻladi. Kompyuterda esa telefon raqami va parol bilan kirasiz.',
     alt: 'Telefondagi buyurtma sahifasi',
   },
   kinds: {
     title: 'Qaysi taʼmir boʻlsa ham',
     list: ['Telefon', 'Planshet', 'Noutbuk', 'Kompyuter', 'Printer', 'Televizor', 'Kir yuvish mashinasi', 'Muzlatgich',
-      'Konditsioner', 'Suv isitgich', 'Gaz plita', 'Changyutgich', 'Avtomobil'],
+      'Konditsioner', 'Suv isitgich', 'Gaz plita', 'Changyutgich', 'Mikrotoʻlqinli pech', 'Avtomobil'],
   },
   cta: {
     title: 'Boshlash uchun bitta qadam',
@@ -108,7 +122,7 @@ const ru: typeof uz = {
   },
   demo: {
     title: 'Клиент видит каждый шаг',
-    text: 'Мастер меняет статус, и клиент сразу получает сообщение в Telegram. Звонить и спрашивать не нужно. Нажмите кнопку.',
+    text: 'Мастер меняет статус, и клиент сразу получает сообщение в Telegram. Звонить и спрашивать не нужно: все свои заказы клиент видит в боте и на сайте. Нажмите кнопку.',
     shop: 'Приложение мастерской',
     chat: 'Telegram клиента',
     bot: 'Ustaxona бот',
@@ -154,16 +168,30 @@ const ru: typeof uz = {
       phoneImage: 'phone-team',
       alt: 'Страница заказа: работы, запчасти, срок и кто принял',
     },
+    {
+      title: 'Оценка клиента',
+      text: 'После выдачи заказа клиент ставит в боте от 1 до 5 звёзд и пишет почему. Каждая оценка приходит вам в бот, а средняя видна в отчётах.',
+      image: 'desk-reviews',
+      phoneImage: 'phone-reviews',
+      alt: 'Отчёты: средняя оценка и последние отзывы',
+    },
+    {
+      title: 'Ярлык на устройство',
+      text: 'Напечатайте ярлык с номером заказа и клиентом и наклейте на устройство. Для принтера этикеток, 58×40 или 40×30 мм.',
+      image: 'desk-label',
+      phoneImage: 'phone-order',
+      alt: 'Страница заказа и ярлык для печати',
+    },
   ],
   phone: {
     title: 'И на телефоне',
-    text: 'Компьютер не нужен: приложение работает на телефоне и прямо в Telegram.',
+    text: 'Компьютер не нужен: приложение работает в браузере телефона, и его можно установить как обычное приложение. А на компьютере вы входите по номеру телефона и паролю.',
     alt: 'Страница заказа на телефоне',
   },
   kinds: {
     title: 'Любой ремонт',
     list: ['Телефоны', 'Планшеты', 'Ноутбуки', 'Компьютеры', 'Принтеры', 'Телевизоры', 'Стиральные машины', 'Холодильники',
-      'Кондиционеры', 'Водонагреватели', 'Газовые плиты', 'Пылесосы', 'Автомобили'],
+      'Кондиционеры', 'Водонагреватели', 'Газовые плиты', 'Пылесосы', 'Микроволновки', 'Автомобили'],
   },
   cta: {
     title: 'Начать можно за минуту',
