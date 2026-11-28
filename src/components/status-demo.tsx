@@ -7,10 +7,10 @@ import { type Content, STATUSES, type Status } from '@/content'
 // emoji included: they are the bot's own text. The lines inside the order card are the app's own table rules.
 const ICON: Record<Status, string> = { accepted: '📥', in_progress: '🔧', ready: '✅', handed_over: '🤝' }
 const PILL: Record<Status, string> = {
-  accepted: 'bg-[#ebf0f2] text-[#3b4a50]',
-  in_progress: 'bg-[#e5eefb] text-[#1e4e8c]',
+  accepted: 'bg-white text-[#3b4a50]',
+  in_progress: 'bg-white text-accent',
   ready: 'bg-[#fff1d1] text-[#7a4a00]',
-  handed_over: 'bg-tint text-muted',
+  handed_over: 'bg-white/85 text-muted',
 }
 const TIMES = ['10:02', '10:40', '15:18', '17:05']
 const ITEM = '#127 · Samsung Galaxy A54'
@@ -28,64 +28,51 @@ export function StatusDemo({ t }: { t: Content['demo'] }) {
       {/* the shop's side: one order in the app */}
       <figure className="flex flex-col gap-3">
         <figcaption className="text-sm text-muted">{t.shop}</figcaption>
-        <div data-ui className="flex flex-col gap-5 rounded-lg border border-line bg-surface p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex flex-col gap-1">
-              <span className="text-lg font-medium">Samsung Galaxy A54</span>
-              <span className="num text-sm text-muted">#127 · {t.customer}</span>
+        <div className="overflow-hidden rounded-xl bg-surface shadow-[0_1px_2px_rgba(19,42,51,0.06)]">
+          {/* the app's order head: the number leads, the logo's four steps under it, "ready" in saffron */}
+          <div className="flex flex-col gap-3 bg-accent p-4 text-white">
+            <div className="flex items-center gap-3">
+              <span className="text-4xl leading-none font-bold">#127</span>
+              <span className={`rounded-md px-2 py-0.5 text-sm font-bold ${PILL[status]}`}>{t.statuses[status]}</span>
             </div>
-            <span className={`inline-flex h-7 flex-none items-center rounded px-2 text-sm font-medium ${PILL[status]}`}>
-              {t.statuses[status]}
-            </span>
-          </div>
-          <div className="flex flex-col gap-1.5" aria-hidden>
-            <div className="grid grid-cols-4 gap-1">
+            <div>
+              <p className="text-lg font-bold">Samsung Galaxy A54</p>
+              <p className="text-sm opacity-85">{t.customer}</p>
+            </div>
+            <div className="grid grid-cols-4 gap-1" aria-hidden>
               {STATUSES.map((s, i) => (
-                <span key={s} className={`h-1.5 rounded-full transition-colors duration-300 ${i <= at ? 'bg-accent' : 'bg-tint'}`} />
+                <span key={s} className={`h-1.5 rounded-full transition-colors duration-300 ${i > at ? 'bg-white/25' : s === 'ready' ? 'bg-[#ffc56b]' : 'bg-white'}`} />
               ))}
             </div>
           </div>
-          <p>{t.problem}</p>
-          {at >= 2 && (
-            <div className="rounded-md border border-line text-sm">
-              {t.lines.map((l) => (
-                <div key={l.name} className="flex justify-between gap-3 border-b border-line px-4 py-2.5 last:border-b-0" // taste-skill-ignore: the app's own table rule
-                >
-                  <span>{l.name}</span>
-                  <span className="num">{money(l.price)}</span>
+          <div className="flex flex-col gap-4 p-4">
+            <p>{t.problem}</p>
+            {at >= 2 && (
+              <div className="flex flex-col text-[15px]">
+                {t.lines.map((l) => (
+                  <div key={l.name} className="flex justify-between gap-3 border-b border-line py-2">
+                    <span>{l.name}</span>
+                    <span className="num whitespace-nowrap">{money(l.price)}</span>
+                  </div>
+                ))}
+                <div className="flex justify-between gap-3 pt-2.5 text-lg font-bold">
+                  <span>{t.total}</span>
+                  <span className="num whitespace-nowrap">{money(total)}</span>
                 </div>
-              ))}
-              <div className="flex justify-between gap-3 border-t border-line px-4 py-2.5 font-medium" // taste-skill-ignore
-              >
-                <span>{t.total}</span>
-                <span className="num">{money(total)}</span>
               </div>
-            </div>
-          )}
-          {next ? (
-            <button
-              type="button"
-              onClick={() => setAt(at + 1)}
-              className="h-11 self-start rounded-md bg-accent px-5 font-medium text-white transition-transform hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hue"
-            >
-              {next}
+            )}
+            <button type="button" onClick={() => setAt(next ? at + 1 : 0)}
+              className={`h-11 self-start rounded-lg px-5 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${next ? 'bg-accent text-white hover:bg-[#08636e]' : 'bg-tint hover:bg-line'}`}>
+              {next ?? t.restart}
             </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setAt(0)}
-              className="h-11 self-start rounded-md bg-tint px-5 font-medium transition-transform hover:bg-line active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hue"
-            >
-              {t.restart}
-            </button>
-          )}
+          </div>
         </div>
       </figure>
 
       {/* the customer's side: what reaches them in Telegram, one message per step */}
       <figure className="flex flex-col gap-3">
         <figcaption className="text-sm text-muted">{t.chat}</figcaption>
-        <div data-ui className="flex min-h-80 flex-col gap-3 rounded-lg bg-telegram p-4" aria-live="polite">
+        <div className="flex min-h-80 flex-col gap-3 rounded-xl bg-telegram p-4" aria-live="polite">
           <span className="self-center rounded-full bg-black/10 px-3 py-0.5 text-sm text-ink/70">{t.bot}</span>
           {STATUSES.slice(0, at + 1).map((s, i) => (
             <div key={s} className="max-w-[22rem] rounded-2xl rounded-bl-md bg-bubble px-3.5 py-2.5 leading-snug">
@@ -96,6 +83,7 @@ export function StatusDemo({ t }: { t: Content['demo'] }) {
                 <b>{ITEM.split(' · ')[0]}</b> · {ITEM.split(' · ')[1]}
               </p>
               <p>🏪 {SHOP}</p>
+              {s === 'ready' && t.visit.map((line) => <p key={line}>{line}</p>)}
               {i >= 2 && (
                 <div className="mt-2 flex flex-col">
                   <p>🛠 <b>{t.works}</b></p>
@@ -107,6 +95,9 @@ export function StatusDemo({ t }: { t: Content['demo'] }) {
               )}
               {t.notes[s] && <p className="mt-2">{t.notes[s]}</p>}
               <p className="num mt-1 text-right text-sm text-muted">{TIMES[i]}</p>
+              {s === 'ready' && (
+                <span className="mt-2 block rounded-md bg-telegram py-1.5 text-center text-sm">{t.map}</span>
+              )}
               {s === 'handed_over' && (
                 <div className="mt-2 grid grid-cols-5 gap-1">
                   {[1, 2, 3, 4, 5].map((n) => (
