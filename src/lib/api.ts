@@ -38,7 +38,7 @@ export type ShopPage = Omit<Shop, 'distance_km' | 'price'> & {
 export const PAGE = 20 // the backend's page size
 
 async function get<T>(path: string): Promise<T> {
-  const key = process.env.PUBLIC_SITE_KEY
+  const key = process.env.SITE_API_KEY
   const res = await fetch(API + path, { headers: key ? { 'X-Site-Key': key } : {} })
   if (!res.ok) throw new Error(`${res.status} ${path}`)
   return res.json()
