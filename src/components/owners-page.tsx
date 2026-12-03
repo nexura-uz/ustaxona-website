@@ -9,7 +9,7 @@ import type { Shop } from '@/lib/api'
 // For shop owners deciding whether to try Ustaxona: what customers will see, how to start, what the app does, the
 // bot demo and the usual questions. Normal sizes, like the search: a page to read, not an advert.
 const ICONS = { orders: ClipboardList, customers: Wallet, reports: ChartColumn, team: Users, label: Printer, reviews: Star }
-const SHOTS = '2026-11-27' // the screenshots' version (as in the old landing): a new value skips old image caches
+const SHOTS = '2026-12-03' // the screenshots' version (as in the old landing): a new value skips old image caches
 
 // the card customers see in the search, with sample data
 const sample = (lang: Lang): Shop => ({
