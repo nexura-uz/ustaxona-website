@@ -13,7 +13,7 @@ export function ShopCard({ shop, lang, preview }: { shop: Shop; lang: Lang; prev
   const t = CONTENT[lang].search
   const district = lang === 'ru' ? shop.district.name_ru : shop.district.name_uz
   const chip = 'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[13px] font-semibold whitespace-nowrap'
-  const busy = { free: 'bg-[#e4f3ea] text-[#1e7a4c]', normal: 'bg-tint text-ink', busy: 'bg-[#fbe9e7] text-[#b3261e]' }
+  const busy = { free: 'bg-[#e4f3ea] text-[#1e7a4c]', normal: 'bg-tint text-ink', busy: 'bg-tint text-ink' } // busy is a fact, not a warning
   return (
     <article className="flex flex-col gap-2.5 rounded-xl bg-surface p-4 shadow-[0_1px_2px_rgba(19,42,51,0.06)]">
       <div className="flex items-center gap-2">

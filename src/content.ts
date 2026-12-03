@@ -93,7 +93,7 @@ const uz = {
     noLocation: 'Joylashuvingizni bilib boʻlmadi. Telefon sozlamalarida ruxsat bering yoki tumanni tanlang.',
     count: (n: number) => `${n} ta ustaxona`,
     empty: 'Bu yerda hozircha ustaxona yoʻq.',
-    wider: 'Butun viloyatda qidirish',
+    wider: (region: string) => `Butun ${region} boʻyicha qidirish`, // a city is not a viloyat
     error: 'Ustaxonalarni yuklab boʻlmadi. Birozdan keyin sahifani yangilang.',
     more: 'Yana koʻrsatish',
     call: 'Qoʻngʻiroq',
@@ -225,7 +225,7 @@ const ru: typeof uz = {
     noLocation: 'Не удалось узнать ваше местоположение. Разрешите доступ в настройках телефона или выберите район.',
     count: (n: number) => `Мастерских: ${n}`,
     empty: 'Здесь пока нет мастерских.',
-    wider: 'Искать по всей области',
+    wider: (region: string) => `Искать везде: ${region}`,
     error: 'Не удалось загрузить мастерские. Обновите страницу чуть позже.',
     more: 'Показать ещё',
     call: 'Позвонить',

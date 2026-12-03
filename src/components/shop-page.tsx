@@ -56,7 +56,7 @@ export async function ShopView({ lang, params }: Props & { lang: Lang }) {
   const district = regions.flatMap((r) => r.districts).find((d) => shop.district && d.name_uz === shop.district.name_uz)
   const root = lang === 'ru' ? '/ru' : ''
   const chip = 'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[13px] font-semibold whitespace-nowrap'
-  const busy = { free: 'bg-[#e4f3ea] text-[#1e7a4c]', normal: 'bg-white text-ink', busy: 'bg-[#fbe9e7] text-[#b3261e]' }
+  const busy = { free: 'bg-[#e4f3ea] text-[#1e7a4c]', normal: 'bg-white text-ink', busy: 'bg-white text-ink' } // busy is a fact, not a warning
   const card = 'flex items-start gap-3 rounded-xl bg-surface px-4 py-3.5'
 
   return (

@@ -140,7 +140,7 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
               <p className="text-muted">{t.empty}</p>
               {regionOf && (
                 <Link href={href(base, picked, { place: `r${regionOf.id}` })} scroll={false} className="font-semibold text-accent hover:underline">
-                  {t.wider}
+                  {t.wider(named(lang)(regionOf))}
                 </Link>
               )}
             </div>
