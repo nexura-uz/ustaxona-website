@@ -15,10 +15,11 @@ export function ShopCard({ shop, lang, preview }: { shop: Shop; lang: Lang; prev
   const chip = 'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[13px] font-semibold whitespace-nowrap'
   const busy = { free: 'bg-[#e4f3ea] text-[#1e7a4c]', normal: 'bg-tint text-ink', busy: 'bg-tint text-ink' } // busy is a fact, not a warning
   return (
-    <article className="flex flex-col gap-2.5 rounded-xl bg-surface p-4 shadow-[0_1px_2px_rgba(19,42,51,0.06)]">
+    <article className="flex items-center gap-3 rounded-xl bg-surface p-3 shadow-[0_1px_2px_rgba(19,42,51,0.06)]">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
       <div className="flex items-center gap-2">
-        {preview ? <span className="min-w-0 flex-1 truncate text-lg font-bold">{shop.name}</span> : (
-          <Link href={`${lang === 'ru' ? '/ru' : ''}/s/${shop.id}-${shop.slug}`} className="min-w-0 flex-1 truncate text-lg font-bold hover:text-accent">
+        {preview ? <span className="min-w-0 flex-1 truncate font-bold">{shop.name}</span> : (
+          <Link href={`${lang === 'ru' ? '/ru' : ''}/s/${shop.id}-${shop.slug}`} className="min-w-0 flex-1 truncate font-bold hover:text-accent">
             {shop.name}
           </Link>
         )}
@@ -31,7 +32,7 @@ export function ShopCard({ shop, lang, preview }: { shop: Shop; lang: Lang; prev
           <span className="rounded-md bg-tint px-2 py-0.5 text-xs font-bold text-muted">{t.newShop}</span>
         )}
       </div>
-      <p className="flex gap-1.5 text-[15px] text-muted">
+      <p className="flex gap-1.5 text-sm text-muted">
         <MapPin className="mt-0.5 size-4 flex-none" aria-hidden />
         <span>{[district, shop.landmark].filter(Boolean).join(' · ')}</span>
         {shop.distance_km !== null && <span className="ml-auto flex-none font-semibold text-ink">{t.km(shop.distance_km.toLocaleString('ru-RU'))}</span>}
@@ -44,23 +45,24 @@ export function ShopCard({ shop, lang, preview }: { shop: Shop; lang: Lang; prev
         {shop.speed && <span className={`${chip} ${busy[shop.speed.busy]}`}>{t.busy[shop.speed.busy]}</span>}
       </div>
       {shop.price && (
-        <p className="flex justify-between gap-3 border-t border-line pt-2.5 text-[15px]">
+        <p className="flex justify-between gap-3 text-sm">
           <span className="text-muted">{shop.price.name}</span>
           <b className="num whitespace-nowrap">{t.from(money(shop.price.price_from))}</b>
         </p>
       )}
-      {/* a sample card shows the buttons without calling anyone */}
-      <div className={`mt-1 grid grid-cols-2 gap-2 ${preview ? 'pointer-events-none' : ''}`} inert={preview}>
+      </div>
+      {/* round icon buttons beside the text keep the card short; a sample card shows them without calling anyone */}
+      <div className={`flex flex-none flex-col gap-2 ${preview ? 'pointer-events-none' : ''}`} inert={preview}>
         {shop.phone && (
           <a href={`tel:${shop.phone}`} aria-label={`${t.call}: ${phone(shop.phone)}`}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-white hover:bg-[#08636e]">
-            <Phone className="size-4" aria-hidden />{t.call}
+            title={t.call} className="inline-flex size-11 items-center justify-center rounded-full bg-accent text-white hover:bg-[#08636e]">
+            <Phone className="size-[18px]" aria-hidden />
           </a>
         )}
         {shop.map_url && (
-          <a href={shop.map_url} target="_blank" rel="noreferrer"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-tint font-semibold text-accent hover:bg-[#d4e6e9]">
-            <Navigation className="size-4" aria-hidden />{t.map}
+          <a href={shop.map_url} target="_blank" rel="noreferrer" aria-label={t.map} title={t.map}
+            className="inline-flex size-11 items-center justify-center rounded-full bg-tint text-accent hover:bg-[#d4e6e9]">
+            <Navigation className="size-[18px]" aria-hidden />
           </a>
         )}
       </div>
