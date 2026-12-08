@@ -113,7 +113,7 @@ const uz = {
     ready: (n: number) => `Odatda ${n} kunda tayyor`,
     from: (price: string) => `${price} soʻmdan`,
     km: (d: string) => `${d} km`,
-    owners: 'Ustaxona egalari uchun',
+    owners: 'Ustalar uchun',
     ownersLine: 'Ustaxonangiz bormi?',
     // list pages (/telefon-va-planshet/chilonzor-tumani): «Chilonzor tumanida telefon va planshet taʼmiri»
     listH1: (kind: string, place: string) => `${place}da ${kind.toLowerCase()} taʼmiri`,
@@ -244,7 +244,7 @@ const ru: typeof uz = {
     ready: (n: number) => `Обычно готово за ${n} дн.`,
     from: (price: string) => `от ${price} сум`,
     km: (d: string) => `${d} км`,
-    owners: 'Владельцам мастерских',
+    owners: 'Для мастеров',
     ownersLine: 'У вас есть мастерская?',
     listH1: (kind: string, place: string) => `Ремонт: ${kind.toLowerCase()} — ${place}`,
     listDescription: (kind: string, place: string) => `Ремонт (${kind.toLowerCase()}) — ${place}: цены, часы работы, оценки, телефон и карта.`,
