@@ -27,7 +27,7 @@
   --color-signal: var(--signal);
   --color-telegram: var(--telegram);
   --color-bubble: var(--bubble);
-  --font-sans: var(--font-onest);
+  --font-sans: var(--font-inter);
 }
 
 html {
