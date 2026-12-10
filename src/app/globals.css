@@ -16,6 +16,11 @@
 }
 
 @theme inline {
+    /* thinner look (user, 2026-12-10): every weight one step lighter, body text 300 */
+    --font-weight-normal: 300;
+    --font-weight-medium: 400;
+    --font-weight-semibold: 500;
+    --font-weight-bold: 600;
   --color-ground: var(--ground);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
@@ -38,6 +43,7 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 300;
 }
 
 .num {
