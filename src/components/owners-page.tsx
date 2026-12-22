@@ -13,7 +13,7 @@ const SHOTS = '2026-12-03' // the screenshots' version (as in the old landing): 
 
 // the card customers see in the search, with sample data
 const sample = (lang: Lang): Shop => ({
-  id: 0, name: 'Texno Usta', slug: 'texno-usta',
+  id: 0, name: 'Texno Usta', slug: 'texno-usta', checked: true,
   district: { name_uz: 'Chilonzor tumani', name_ru: 'Чиланзарский район', region: { name_uz: 'Toshkent shahri', name_ru: 'г. Ташкент' } },
   landmark: '9-kvartal, Makro yonida',
   hours: { work_days: '1111110', opens_at: '09:00', closes_at: '19:00', lunch_from: null, lunch_to: null },

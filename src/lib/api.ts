@@ -15,6 +15,7 @@ export type Shop = {
   id: number
   name: string
   slug: string
+  checked: boolean // the platform's admin has checked it
   district: Names & { region: Names }
   landmark: string | null
   hours: Hours

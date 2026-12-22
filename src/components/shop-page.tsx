@@ -1,4 +1,4 @@
-import { ArrowLeft, Clock, MapPin, Navigation, Phone, Star } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, Clock, MapPin, Navigation, Phone, Star } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
@@ -80,6 +80,7 @@ export async function ShopView({ lang, params }: Props & { lang: Lang }) {
             {shop.speed && <span className="opacity-85">· {t.repairs(shop.speed.repairs)}</span>}
           </p>
           <div className="flex flex-wrap gap-1.5">
+            {shop.checked && <span className={`${chip} bg-white text-accent`}><BadgeCheck className="size-3.5" aria-hidden />{s.checked}</span>}
             <OpenChip hours={shop.hours} lang={lang} className="ring-1 ring-white/60" />
             {shop.speed?.ready_days && (
               <span className={`${chip} bg-[#fff1d1] text-[#7a4a00]`}><Clock className="size-3.5" aria-hidden />{s.ready(shop.speed.ready_days)}</span>

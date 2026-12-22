@@ -1,6 +1,6 @@
 'use client'
 
-import { Clock, Coffee, MapPin, Moon, Phone, Star } from 'lucide-react'
+import { BadgeCheck, Clock, Coffee, MapPin, Moon, Phone, Star } from 'lucide-react'
 import Link from 'next/link'
 import { useOpenState } from '@/components/open-chip'
 import { CONTENT, type Lang } from '@/content'
@@ -41,10 +41,17 @@ export function ShopCard({ shop, lang, preview }: { shop: Shop; lang: Lang; prev
         {shop.distance_km !== null && <span className="flex-none font-semibold text-ink">{t.km(shop.distance_km.toLocaleString('ru-RU'))}</span>}
       </span>
       {/* the empty pill keeps its place until the browser fills it, so the list doesn't jump */}
-      <span title={now?.text} className={`inline-flex min-h-5 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${now ? '' : 'invisible'} ${now?.open ? 'bg-[#e4f3ea] text-[#1e7a4c]' : 'bg-tint text-muted'}`}>
-        <Icon className="size-3.5" aria-hidden />
-        <span className="num" aria-hidden>{now?.short}</span>
-        <span className="sr-only">{now?.text}</span>
+      <span className="flex flex-wrap gap-1.5">
+        <span title={now?.text} className={`inline-flex min-h-5 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${now ? '' : 'invisible'} ${now?.open ? 'bg-[#e4f3ea] text-[#1e7a4c]' : 'bg-tint text-muted'}`}>
+          <Icon className="size-3.5" aria-hidden />
+          <span className="num" aria-hidden>{now?.short}</span>
+          <span className="sr-only">{now?.text}</span>
+        </span>
+        {shop.checked && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap text-accent">
+            <BadgeCheck className="size-3.5" aria-hidden /> {t.checked}
+          </span>
+        )}
       </span>
     </>
   )
