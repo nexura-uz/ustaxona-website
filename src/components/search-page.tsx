@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { CategoryIcon } from '@/components/category-icon'
-import { NearButton, PlacePicker, SortTabs } from '@/components/search-form'
+import { NearButton, Pending, PlacePicker, SortTabs } from '@/components/search-form'
 import { ShopCard } from '@/components/shop-card'
 import { SiteFooter, SiteHeader, WRAP, ownersPath, searchPath } from '@/components/site-chrome'
 import { CONTENT, type Lang } from '@/content'
@@ -22,7 +22,7 @@ export function SearchPage({ lang, searchParams, at }: { lang: Lang; searchParam
   return (
     <>
       <SiteHeader lang={lang} twins={{ uz: '/', ru: '/ru' }} />
-      <main className={`${WRAP} flex flex-col gap-4 pt-6 pb-16 md:pt-8`}>
+      <main className={`${WRAP} group/search flex flex-col gap-4 pt-6 pb-16 md:pt-8`}>
         <Suspense fallback={<Waiting />}>
           <Results lang={lang} searchParams={searchParams} at={at} />
         </Suspense>
@@ -103,7 +103,8 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
   }
 
   const regionOf = regions.find((r) => r.districts.some((d) => `d${d.id}` === place))
-  const chip = 'flex h-10 flex-none items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap'
+  const chip = 'flex h-10 flex-none items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap transition-colors has-data-pending:bg-accent has-data-pending:text-white'
+  const waiting = 'transition-opacity group-has-data-pending/search:opacity-40'
   return (
     <>
       <h1 className="font-display text-2xl font-bold text-balance">
@@ -115,14 +116,14 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
           <PlacePicker lang={lang} regions={regions} picked={picked} />
           <NearButton lang={lang} picked={picked} />
         </div>
-        <nav aria-label={t.kind} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+        <nav aria-label={t.kind} className="group/kinds -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
           {[{ id: '', code: 'all', name_uz: t.anyKind, name_ru: t.anyKind }, ...categories.toSorted((a, b) => rank(a.code) - rank(b.code))].map((c) => {
             const on = kind === String(c.id)
             return (
               <Link key={c.id} href={href(base, picked, { kind: String(c.id) })} scroll={false} aria-current={on ? 'true' : undefined}
-                className={`${chip} ${on ? 'bg-accent font-semibold text-white' : 'bg-surface text-ink hover:bg-tint'}`}>
+                className={`${chip} ${on ? 'bg-accent font-semibold text-white group-has-data-pending/kinds:not-has-data-pending:bg-surface group-has-data-pending/kinds:not-has-data-pending:text-ink' : 'bg-surface text-ink hover:bg-tint'}`}>
                 {c.code !== 'all' && <CategoryIcon code={c.code} className="size-4" />}
-                {name(c)}
+                {name(c)}<Pending />
               </Link>
             )
           })}
@@ -132,7 +133,7 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
       {found && (
         <section aria-live="polite" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-semibold text-muted">{t.count(found.total)}</p>
+            <p className={`text-sm font-semibold text-muted ${waiting}`}>{t.count(found.total)}</p>
             <SortTabs lang={lang} picked={picked} />
           </div>
           {found.items.length === 0 && (
@@ -140,17 +141,18 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
               <p className="text-muted">{t.empty}</p>
               {regionOf && (
                 <Link href={href(base, picked, { place: `r${regionOf.id}` })} scroll={false} className="font-semibold text-accent hover:underline">
-                  {t.wider(named(lang)(regionOf))}
+                  {t.wider(named(lang)(regionOf))}<Pending />
                 </Link>
               )}
             </div>
           )}
-          <div className="grid gap-2 md:grid-cols-2">
+          {/* a new search is a new list (the key), so its cards come in softly; "more" only adds to the same one */}
+          <div key={`${kind}|${place}|${sort}`} className={`grid animate-appear gap-2 md:grid-cols-2 ${waiting}`}>
             {found.items.map((s) => <ShopCard key={s.id} shop={s} lang={lang} />)}
           </div>
           {found.items.length < found.total && pages < 10 && (
             <Link href={`${href(base, picked, {})}&page=${pages + 1}`} scroll={false} className="inline-flex h-12 items-center self-center rounded-lg border-2 border-accent px-6 font-semibold text-accent hover:bg-tint">
-              {t.more}
+              {t.more}<Pending />
             </Link>
           )}
         </section>

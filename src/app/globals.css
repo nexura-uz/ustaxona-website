@@ -34,6 +34,13 @@
   --color-bubble: var(--bubble);
   --font-sans: var(--font-manrope);
   --font-display: var(--font-oswald), var(--font-manrope);
+  --animate-appear: appear 0.2s ease-out;
+  @keyframes appear {
+    from {
+      opacity: 0.4;
+      transform: translateY(6px);
+    }
+  }
 }
 
 html {

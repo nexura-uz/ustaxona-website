@@ -1,9 +1,9 @@
 'use client'
 
 import { ArrowLeft, ChevronDown, LocateFixed, MapPin, X } from 'lucide-react'
-import Link from 'next/link'
+import Link, { useLinkStatus } from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useOptimistic, useRef, useState, useTransition } from 'react'
 import type { Region } from '@/lib/api'
 import { CONTENT, type Lang } from '@/content'
 import { PLACE_COOKIE, type Picked, href } from '@/lib/search'
@@ -12,14 +12,23 @@ const searchPath = (lang: Lang) => (lang === 'ru' ? '/ru' : '/')
 
 const names = (lang: Lang) => (x: { name_uz: string; name_ru: string }) => (lang === 'ru' ? x.name_ru : x.name_uz)
 
+// A tap must show at once, before the answer comes: while its link waits this marks it, and the styles do the rest
+// (the tapped button takes the colour, the old cards fade: `has-data-pending` here and in search-page.tsx).
+export function Pending() {
+  return useLinkStatus().pending && <span data-pending hidden />
+}
+
 // Where: one line showing the place; a tap opens the list: the districts of the current region (and the whole
 // region) first, the other regions one tap away. A sheet from the bottom on phones, a popup on wide screens.
 export function PlacePicker({ lang, regions, picked }: { lang: Lang; regions: Region[]; picked: Picked }) {
   const t = CONTENT[lang].search
   const name = names(lang)
-  const id = Number(picked.place.slice(1))
-  const current = regions.find((r) => (picked.place[0] === 'r' ? r.id === id : r.districts.some((d) => d.id === id))) ?? regions[0]
-  const district = picked.place[0] === 'd' ? current.districts.find((d) => d.id === id) : undefined
+  const router = useRouter()
+  const [pending, start] = useTransition()
+  const [place, showPlace] = useOptimistic(picked.place) // the new place's name shows while its shops load
+  const id = Number(place.slice(1))
+  const current = regions.find((r) => (place[0] === 'r' ? r.id === id : r.districts.some((d) => d.id === id))) ?? regions[0]
+  const district = place[0] === 'd' ? current.districts.find((d) => d.id === id) : undefined
   const [open, setOpen] = useState(false)
   const [region, setRegion] = useState<Region | null>(null) // null: the list of regions
   const panel = useRef<HTMLDivElement>(null)
@@ -32,14 +41,21 @@ export function PlacePicker({ lang, regions, picked }: { lang: Lang; regions: Re
     return () => removeEventListener('keydown', esc)
   }, [open, region])
 
-  const choose = (place: string) => {
-    document.cookie = `${PLACE_COOKIE}=${place}; path=/; max-age=31536000; samesite=lax`
+  // the list closes at once, and its link with it, so the picker itself waits for the answer
+  const choose = (to: string) => (e: { preventDefault: () => void }) => {
+    e.preventDefault()
+    document.cookie = `${PLACE_COOKIE}=${to}; path=/; max-age=31536000; samesite=lax`
     setOpen(false)
+    start(() => {
+      showPlace(to)
+      router.push(href(searchPath(lang), picked, { place: to }), { scroll: false })
+    })
   }
   const item = 'flex min-h-12 items-center rounded-lg px-3 text-left font-medium hover:bg-tint'
 
   return (
     <div className="relative min-w-0 flex-1">
+      {pending && <span data-pending hidden />}
       <button type="button" aria-expanded={open} onClick={() => { setRegion(current); setOpen(true) }}
         className="flex h-12 w-full items-center gap-2 rounded-[14px] border border-[#c3d2d7] bg-surface px-3 text-left font-semibold hover:border-accent">
         <MapPin className="size-5 flex-none text-accent" aria-hidden />
@@ -65,12 +81,12 @@ export function PlacePicker({ lang, regions, picked }: { lang: Lang; regions: Re
             <div className="overflow-y-auto overscroll-contain p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
               {region ? (
                 <>
-                  <Link href={href(searchPath(lang), picked, { place: `r${region.id}` })} scroll={false} onClick={() => choose(`r${region.id}`)}
+                  <Link href={href(searchPath(lang), picked, { place: `r${region.id}` })} scroll={false} onNavigate={choose(`r${region.id}`)}
                     className={`${item} font-semibold text-accent`}>{t.whole(name(region))}</Link>
                   <div className="grid grid-cols-2 gap-x-1">
                     {region.districts.map((d) => (
-                      <Link key={d.id} href={href(searchPath(lang), picked, { place: `d${d.id}` })} scroll={false} onClick={() => choose(`d${d.id}`)}
-                        aria-current={picked.place === `d${d.id}` ? 'true' : undefined}
+                      <Link key={d.id} href={href(searchPath(lang), picked, { place: `d${d.id}` })} scroll={false} onNavigate={choose(`d${d.id}`)}
+                        aria-current={place === `d${d.id}` ? 'true' : undefined}
                         className={`${item} aria-[current=true]:bg-tint aria-[current=true]:text-accent`}>{name(d)}</Link>
                     ))}
                   </div>
@@ -94,13 +110,14 @@ export function PlacePicker({ lang, regions, picked }: { lang: Lang; regions: Re
 export function NearButton({ lang, picked }: { lang: Lang; picked: Picked }) {
   const t = CONTENT[lang].search
   const router = useRouter()
+  const [pending, start] = useTransition()
   const [state, setState] = useState<'idle' | 'locating' | 'failed'>('idle')
   const find = () => {
     setState('locating')
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         setState('idle')
-        router.replace(href(searchPath(lang), picked, { sort: 'near', lat: coords.latitude.toFixed(4), lng: coords.longitude.toFixed(4) }), { scroll: false })
+        start(() => router.replace(href(searchPath(lang), picked, { sort: 'near', lat: coords.latitude.toFixed(4), lng: coords.longitude.toFixed(4) }), { scroll: false }))
       },
       () => setState('failed'),
       { timeout: 15000, maximumAge: 300000 },
@@ -108,6 +125,7 @@ export function NearButton({ lang, picked }: { lang: Lang; picked: Picked }) {
   }
   return (
     <>
+      {pending && <span data-pending hidden />}
       <button type="button" onClick={find} disabled={state === 'locating'} aria-pressed={picked.sort === 'near'}
         className="inline-flex h-12 flex-none items-center gap-2 rounded-[14px] border border-[#c3d2d7] bg-surface px-3 font-semibold text-accent hover:border-accent disabled:opacity-60 aria-pressed:bg-tint">
         <LocateFixed className="size-5" aria-hidden />
@@ -123,13 +141,13 @@ export function SortTabs({ lang, picked }: { lang: Lang; picked: Picked }) {
   const t = CONTENT[lang].search
   const sorts = ['best', 'fast', 'open', ...(picked.lat ? ['near'] : [])] as (keyof typeof t.sorts)[]
   return (
-    <nav aria-label={t.sort} className="inline-flex max-w-full overflow-x-auto rounded-[14px] bg-tint p-0.5 [scrollbar-width:none]">
+    <nav aria-label={t.sort} className="group/sorts inline-flex max-w-full overflow-x-auto rounded-[14px] bg-tint p-0.5 [scrollbar-width:none]">
       {sorts.map((s) => {
         const on = picked.sort === s
         return (
           <Link key={s} href={href(searchPath(lang), picked, { sort: s })} replace scroll={false} aria-current={on ? 'true' : undefined}
-            className={`inline-flex h-8 flex-none items-center rounded-[12px] px-3 text-sm whitespace-nowrap pointer-coarse:h-10 ${on ? 'bg-surface font-semibold text-ink shadow-xs' : 'text-muted hover:text-ink'}`}>
-            {t.sorts[s]}
+            className={`inline-flex h-8 flex-none items-center rounded-[12px] px-3 text-sm whitespace-nowrap transition-colors pointer-coarse:h-10 has-data-pending:bg-surface has-data-pending:text-ink ${on ? 'bg-surface font-semibold text-ink shadow-xs group-has-data-pending/sorts:not-has-data-pending:bg-transparent group-has-data-pending/sorts:not-has-data-pending:text-muted' : 'text-muted hover:text-ink'}`}>
+            {t.sorts[s]}<Pending />
           </Link>
         )
       })}
