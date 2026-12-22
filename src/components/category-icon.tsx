@@ -35,11 +35,13 @@ type Kind = { id: number; code: string | null; name_uz: string; name_ru: string 
 const ORDER = Object.keys(ICONS)
 const rank = (code: string | null) => (ORDER.indexOf(code ?? '') + ORDER.length + 1) % (ORDER.length + 1)
 
+export const sortKinds = (kinds: Kind[]) => [...kinds].sort((a, b) => rank(a.code) - rank(b.code))
+
 // what a shop repairs, as one small picture on its card: one kind is one big icon, up to four stand together,
 // with more the last place says how many are left. The same box in the app and on the website.
 export function KindsBox({ kinds, lang }: { kinds: Kind[]; lang: 'uz' | 'ru' }) {
   if (!kinds.length) return null
-  const sorted = [...kinds].sort((a, b) => rank(a.code) - rank(b.code))
+  const sorted = sortKinds(kinds)
   const shown = sorted.slice(0, sorted.length > 4 ? 3 : 4)
   return (
     <span

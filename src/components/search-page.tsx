@@ -81,7 +81,7 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
 
   const lat = one(params.lat), lng = one(params.lng)
   const located = /^-?\d+(\.\d+)?$/.test(lat) && /^-?\d+(\.\d+)?$/.test(lng)
-  const sort = ['fast', 'open', ...(located ? ['near'] : [])].includes(one(params.sort)) ? one(params.sort) : 'best'
+  const sort = ['fast', ...(located ? ['near'] : [])].includes(one(params.sort)) ? one(params.sort) : 'best'
   const kind = list ? String(list.category.id) : categories.some((c) => String(c.id) === one(params.kind)) ? one(params.kind) : ''
   // no place in the URL: the one chosen last time on this device, else Tashkent city
   const where = placeQuery(list?.place ?? (one(params.place) || (await cookies()).get(PLACE_COOKIE)?.value || ''), regions)
@@ -102,6 +102,9 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
     found = null
   }
 
+  // the places that have shops of this kind come first in the list of places; unknown: none is marked
+  const withShops = await getDirectory().then(
+    (rows) => [...new Set(rows.filter((r) => !kind || String(r.category_id) === kind).map((r) => r.district_id))], () => null)
   const regionOf = regions.find((r) => r.districts.some((d) => `d${d.id}` === place))
   const chip = 'flex h-10 flex-none items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap transition-colors has-data-pending:bg-accent has-data-pending:text-white'
   const waiting = 'transition-opacity group-has-data-pending/search:opacity-40'
@@ -113,7 +116,7 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
       {/* where (one line, with near me), then what: one-tap chips that scroll sideways on a phone */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <PlacePicker lang={lang} regions={regions} picked={picked} />
+          <PlacePicker lang={lang} regions={regions} picked={picked} withShops={withShops} />
           <NearButton lang={lang} picked={picked} />
         </div>
         <nav aria-label={t.kind} className="group/kinds -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
@@ -147,8 +150,8 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
             </div>
           )}
           {/* a new search is a new list (the key), so its cards come in softly; "more" only adds to the same one */}
-          <div key={`${kind}|${place}|${sort}`} className={`grid animate-appear gap-2 md:grid-cols-2 ${waiting}`}>
-            {found.items.map((s) => <ShopCard key={s.id} shop={s} lang={lang} />)}
+          <div key={`${kind}|${place}|${sort}`} className={`grid animate-appear grid-cols-1 gap-2 md:grid-cols-2 ${waiting}`}>
+            {found.items.map((s) => <ShopCard key={s.id} shop={s} lang={lang} kind={kind} />)}
           </div>
           {found.items.length < found.total && pages < 10 && (
             <Link href={`${href(base, picked, {})}&page=${pages + 1}`} scroll={false} className="inline-flex h-12 items-center self-center rounded-lg border-2 border-accent px-6 font-semibold text-accent hover:bg-tint">

@@ -2,7 +2,7 @@
 
 import { BadgeCheck, Clock, Coffee, MapPin, Moon, Phone, Star } from 'lucide-react'
 import Link from 'next/link'
-import { KindsBox } from '@/components/category-icon'
+import { KindsBox, sortKinds } from '@/components/category-icon'
 import { useOpenState } from '@/components/open-chip'
 import { CONTENT, type Lang } from '@/content'
 import type { Shop } from '@/lib/api'
@@ -10,13 +10,16 @@ import type { Shop } from '@/lib/api'
 const phone = (p: string) => p.replace(/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/, '+998 $1 $2 $3 $4')
 const STATE_ICON = { open: Clock, lunch: Coffee, closed: Moon }
 
-// One shop in a list, the same card as the app's (frontend/src/routes/_app/shops/index.tsx): name and rating, the
-// district, whether it is open now; the map and the call on the right, one above the other. Everything else (landmark,
+// One shop in a list, like the app's card (frontend/src/routes/_app/shops/index.tsx): name and rating, what it
+// repairs, the district, whether it is open now; the map and the call on the right, one above the other. Everything else (landmark,
 // speed, prices) is on the shop's page. The call is filled only while the shop is open, so open shops stand out.
 // The owners' page shows the same card with sample data, so owners see exactly what customers see.
-export function ShopCard({ shop, lang, preview }: { shop: Shop; lang: Lang; preview?: boolean }) {
+// `kind`: the searched kind of repair, named first.
+export function ShopCard({ shop, lang, kind, preview }: { shop: Shop; lang: Lang; kind?: string; preview?: boolean }) {
   const t = CONTENT[lang].search
   const district = lang === 'ru' ? shop.district.name_ru : shop.district.name_uz
+  const kinds = sortKinds(shop.categories ?? [])
+  const first = kinds.find((c) => String(c.id) === kind) ?? kinds[0]
   const now = useOpenState(shop.hours, lang) // null in the server's HTML: only the browser knows when it is read
   const Icon = STATE_ICON[now?.state ?? 'closed']
   // 36px to the eye; the invisible frame around it gives a thumb its 44px
@@ -38,13 +41,19 @@ export function ShopCard({ shop, lang, preview }: { shop: Shop; lang: Lang; prev
               <Star className="size-4 fill-signal text-signal" aria-hidden />{shop.rating.average.toFixed(1)}
               <span className="text-[13px] font-normal text-muted">({shop.rating.count})</span>
             </span>
-          ) : (
+          ) : shop.rating.count > 0 && (
             <span className="flex-none rounded-full bg-tint px-2 py-0.5 text-xs font-semibold text-muted">
-              {shop.rating.count ? CONTENT[lang].shop.reviewsN(shop.rating.count) : t.newShop}
+              {CONTENT[lang].shop.reviewsN(shop.rating.count)}
             </span>
           )}
         </span>
-        <span className="flex max-w-full gap-1.5 text-[13px] text-muted">
+        {/* each part stays whole; a narrow phone puts the district on its own line */}
+        <span className="flex max-w-full flex-wrap gap-x-1.5 text-[13px] text-muted">
+          {first && (
+            <span className="whitespace-nowrap text-ink">
+              {lang === 'ru' ? first.name_ru : first.name_uz}{kinds.length > 1 && ` +${kinds.length - 1}`}
+            </span>
+          )}
           <span className="truncate">{district}</span>
           {shop.distance_km !== null && <span className="flex-none font-semibold text-ink">{t.km(shop.distance_km.toLocaleString('ru-RU'))}</span>}
         </span>

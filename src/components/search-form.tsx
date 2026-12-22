@@ -3,7 +3,7 @@
 import { ArrowLeft, ChevronDown, LocateFixed, MapPin, X } from 'lucide-react'
 import Link, { useLinkStatus } from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useOptimistic, useRef, useState, useTransition } from 'react'
+import { Fragment, useEffect, useOptimistic, useRef, useState, useTransition } from 'react'
 import type { Region } from '@/lib/api'
 import { CONTENT, type Lang } from '@/content'
 import { PLACE_COOKIE, type Picked, href } from '@/lib/search'
@@ -20,7 +20,8 @@ export function Pending() {
 
 // Where: one line showing the place; a tap opens the list: the districts of the current region (and the whole
 // region) first, the other regions one tap away. A sheet from the bottom on phones, a popup on wide screens.
-export function PlacePicker({ lang, regions, picked }: { lang: Lang; regions: Region[]; picked: Picked }) {
+// Places with shops of the picked kind come first (`withShops`: their district ids, null when unknown).
+export function PlacePicker({ lang, regions, picked, withShops }: { lang: Lang; regions: Region[]; picked: Picked; withShops: number[] | null }) {
   const t = CONTENT[lang].search
   const name = names(lang)
   const router = useRouter()
@@ -51,6 +52,9 @@ export function PlacePicker({ lang, regions, picked }: { lang: Lang; regions: Re
       router.push(href(searchPath(lang), picked, { place: to }), { scroll: false })
     })
   }
+  const has = (d: { id: number }) => !withShops || withShops.includes(d.id)
+  const full = region?.districts.filter(has) ?? []
+  const empty = region?.districts.filter((d) => !has(d)) ?? []
   const item = 'flex min-h-12 items-center rounded-lg px-3 text-left font-medium hover:bg-tint'
 
   return (
@@ -83,17 +87,22 @@ export function PlacePicker({ lang, regions, picked }: { lang: Lang; regions: Re
                 <>
                   <Link href={href(searchPath(lang), picked, { place: `r${region.id}` })} scroll={false} onNavigate={choose(`r${region.id}`)}
                     className={`${item} font-semibold text-accent`}>{t.whole(name(region))}</Link>
-                  <div className="grid grid-cols-2 gap-x-1">
-                    {region.districts.map((d) => (
-                      <Link key={d.id} href={href(searchPath(lang), picked, { place: `d${d.id}` })} scroll={false} onNavigate={choose(`d${d.id}`)}
-                        aria-current={place === `d${d.id}` ? 'true' : undefined}
-                        className={`${item} aria-[current=true]:bg-tint aria-[current=true]:text-accent`}>{name(d)}</Link>
-                    ))}
-                  </div>
+                  {[full, empty].map((districts, i) => districts.length > 0 && (
+                    <Fragment key={i}>
+                      {i === 1 && <p className="px-3 pt-3 pb-1 text-sm text-muted">{t.noShopsYet}</p>}
+                      <div className="grid grid-cols-2 gap-x-1">
+                        {districts.map((d) => (
+                          <Link key={d.id} href={href(searchPath(lang), picked, { place: `d${d.id}` })} scroll={false} onNavigate={choose(`d${d.id}`)}
+                            aria-current={place === `d${d.id}` ? 'true' : undefined}
+                            className={`${item} ${i === 1 ? 'text-muted' : ''} aria-[current=true]:bg-tint aria-[current=true]:text-accent`}>{name(d)}</Link>
+                        ))}
+                      </div>
+                    </Fragment>
+                  ))}
                 </>
               ) : (
                 regions.map((r) => (
-                  <button key={r.id} type="button" onClick={() => setRegion(r)} className={`${item} w-full justify-between`}>
+                  <button key={r.id} type="button" onClick={() => setRegion(r)} className={`${item} w-full justify-between ${r.districts.some(has) ? '' : 'text-muted'}`}>
                     {name(r)} <ChevronDown className="size-4 -rotate-90 text-muted" aria-hidden />
                   </button>
                 ))
@@ -139,7 +148,7 @@ export function NearButton({ lang, picked }: { lang: Lang; picked: Picked }) {
 // the order: the app's buttons, the chosen one a white tab on a grey track
 export function SortTabs({ lang, picked }: { lang: Lang; picked: Picked }) {
   const t = CONTENT[lang].search
-  const sorts = ['best', 'fast', 'open', ...(picked.lat ? ['near'] : [])] as (keyof typeof t.sorts)[]
+  const sorts = ['best', 'fast', ...(picked.lat ? ['near'] : [])] as (keyof typeof t.sorts)[]
   return (
     <nav aria-label={t.sort} className="group/sorts inline-flex max-w-full overflow-x-auto rounded-[14px] bg-tint p-0.5 [scrollbar-width:none]">
       {sorts.map((s) => {
