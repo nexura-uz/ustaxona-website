@@ -28,6 +28,11 @@ export function ShopCard({ shop, lang, preview }: { shop: Shop; lang: Lang; prev
       <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
         <span className="flex max-w-full items-center gap-2">
           <span className="min-w-0 truncate text-[15px] font-semibold">{shop.name}</span>
+          {shop.checked && (
+            <span role="img" aria-label={t.checked} title={t.checked} className="flex-none">
+              <BadgeCheck className="size-5 fill-accent text-white" aria-hidden />
+            </span>
+          )}
           {shop.rating.average !== null ? (
             <span className="num inline-flex flex-none items-center gap-1 text-[15px] font-semibold whitespace-nowrap">
               <Star className="size-4 fill-signal text-signal" aria-hidden />{shop.rating.average.toFixed(1)}
@@ -50,11 +55,6 @@ export function ShopCard({ shop, lang, preview }: { shop: Shop; lang: Lang; prev
             <span className="num" aria-hidden>{now?.short}</span>
             <span className="sr-only">{now?.text}</span>
           </span>
-          {shop.checked && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap text-accent">
-              <BadgeCheck className="size-3.5" aria-hidden /> {t.checked}
-            </span>
-          )}
         </span>
       </span>
     </>

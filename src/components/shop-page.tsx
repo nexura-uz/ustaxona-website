@@ -69,7 +69,14 @@ export async function ShopView({ lang, params }: Props & { lang: Lang }) {
 
         {/* the head, like the app's: name, how it is rated, can I go now, and the two things people do here */}
         <header className="flex flex-col gap-3 rounded-2xl bg-accent p-5 text-white">
-          <h1 className="text-[28px] leading-tight font-bold text-balance">{shop.name}</h1>
+          <h1 className="text-[28px] leading-tight font-bold text-balance">
+            {shop.name}{' '}
+            {shop.checked && (
+              <span role="img" aria-label={s.checked} title={s.checked} className="inline-block align-middle">
+                <BadgeCheck className="size-6 fill-white text-accent" aria-hidden />
+              </span>
+            )}
+          </h1>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px]">
             {shop.rating.average !== null ? (
               <span className="num inline-flex items-center gap-1 font-bold">
@@ -80,7 +87,6 @@ export async function ShopView({ lang, params }: Props & { lang: Lang }) {
             {shop.speed && <span className="opacity-85">· {t.repairs(shop.speed.repairs)}</span>}
           </p>
           <div className="flex flex-wrap gap-1.5">
-            {shop.checked && <span className={`${chip} bg-white text-accent`}><BadgeCheck className="size-3.5" aria-hidden />{s.checked}</span>}
             <OpenChip hours={shop.hours} lang={lang} className="ring-1 ring-white/60" />
             {shop.speed?.ready_days && (
               <span className={`${chip} bg-[#fff1d1] text-[#7a4a00]`}><Clock className="size-3.5" aria-hidden />{s.ready(shop.speed.ready_days)}</span>
