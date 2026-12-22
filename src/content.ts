@@ -68,7 +68,7 @@ const uz = {
     faqTitle: 'Savollar',
     faq: [
       { q: 'Bepulmi?', a: 'Ha, hozir toʻliq bepul.' },
-      { q: 'Kompyuter kerakmi?', a: 'Yoʻq, telefon yetadi. Kompyuterda ishlash uchun botda «🔑\u00a0Parol»ni bosing va parol qoʻying.' },
+      { q: 'Kompyuter kerakmi?', a: 'Yoʻq, telefon yetadi. Kompyuterda ishlash uchun app.ustaxona.uz saytini oching. Telefoningiz kamerasini ekrandagi QR kodga tuting.' },
       { q: 'Mijozimda Telegram boʻlmasa-chi?', a: 'Hammasi ishlayveradi. Faqat mijozga xabar bormaydi. Ish tayyor boʻlsa, unga qoʻngʻiroq qiling.' },
       { q: 'Ustaxonamni qidiruvdan yashirsa boʻladimi?', a: 'Ha. «Ustaxonam»ni oching. «Hammaga koʻrinadi»ni oʻchiring.' },
     ],
@@ -201,7 +201,7 @@ const ru: typeof uz = {
     faqTitle: 'Вопросы',
     faq: [
       { q: 'Это бесплатно?', a: 'Да, сейчас полностью бесплатно.' },
-      { q: 'Нужен ли компьютер?', a: 'Нет, хватит телефона. Чтобы работать на компьютере, нажмите в боте «🔑\u00a0Пароль» и поставьте пароль.' },
+      { q: 'Нужен ли компьютер?', a: 'Нет, хватит телефона. Чтобы работать на компьютере, откройте сайт app.ustaxona.uz. Наведите камеру телефона на QR-код на экране.' },
       { q: 'А если у клиента нет Telegram?', a: 'Всё работает. Просто клиенту не придёт сообщение. Когда ремонт будет готов, позвоните ему.' },
       { q: 'Можно ли скрыть мастерскую из поиска?', a: 'Да. Откройте «Мастерская». Выключите «Видна всем».' },
     ],
