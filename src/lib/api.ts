@@ -25,11 +25,12 @@ export type Shop = {
   distance_km: number | null
   rating: { count: number; average: number | null }
   speed: { busy: 'free' | 'normal' | 'busy'; ready_days: number | null; repairs: number } | null
+  categories?: (Names & { id: number; code: string | null })[] // everything it repairs; missing until the backend with it is deployed
   price: { name: string; price_from: number } | null
 }
 
 // a shop's own page (backend app/search.py `page`)
-export type ShopPage = Omit<Shop, 'distance_km' | 'price'> & {
+export type ShopPage = Omit<Shop, 'distance_km' | 'price' | 'categories'> & {
   address: string | null
   categories: (Names & { id: number; code: string | null })[]
   services: { name: string; price_from: number; note: string | null; updated_at: string; category: Names }[]

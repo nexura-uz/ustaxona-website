@@ -19,6 +19,10 @@ const sample = (lang: Lang): Shop => ({
   hours: { work_days: '1111110', opens_at: '09:00', closes_at: '19:00', lunch_from: null, lunch_to: null },
   open_now: true, phone: '+998901010001', map_url: '#', distance_km: null,
   rating: { count: 46, average: 4.8 }, speed: { busy: 'free', ready_days: 1, repairs: 312 },
+  categories: [
+    { id: 1, code: 'phone', name_uz: 'Telefon va planshet', name_ru: 'Телефоны и планшеты' },
+    { id: 2, code: 'laptop', name_uz: 'Kompyuter va noutbuk', name_ru: 'Компьютеры и ноутбуки' },
+  ],
   price: { name: lang === 'ru' ? 'Замена экрана' : 'Ekran almashtirish', price_from: 150000 },
 })
 
