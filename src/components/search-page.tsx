@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { CategoryIcon } from '@/components/category-icon'
-import { NearButton, PlacePicker, SortSelect } from '@/components/search-form'
+import { NearButton, PlacePicker, SortTabs } from '@/components/search-form'
 import { ShopCard } from '@/components/shop-card'
 import { SiteFooter, SiteHeader, WRAP, ownersPath, searchPath } from '@/components/site-chrome'
 import { CONTENT, type Lang } from '@/content'
@@ -36,8 +36,8 @@ function Waiting() {
   return (
     <div className="flex flex-col gap-4" aria-hidden>
       <div className="h-8 w-2/3 rounded-lg bg-surface" />
-      <div className="h-32 rounded-xl bg-surface" />
-      {[0, 1, 2].map((i) => <div key={i} className="h-44 rounded-xl bg-surface/70" />)}
+      <div className="h-12 rounded-[14px] bg-surface" />
+      {[0, 1, 2].map((i) => <div key={i} className="h-26 rounded-[8px] bg-surface/70" />)}
     </div>
   )
 }
@@ -103,24 +103,24 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
   }
 
   const regionOf = regions.find((r) => r.districts.some((d) => `d${d.id}` === place))
-  const chip = 'flex h-10 flex-none items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap'
+  const chip = 'flex h-10 flex-none items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap'
   return (
     <>
-      <h1 className="text-2xl font-bold tracking-[-0.01em] text-balance md:text-[28px]">
+      <h1 className="font-display text-2xl font-bold text-balance">
         {list ? listTitle(lang, list.category, list.district ?? list.region) : t.h1}
       </h1>
       {/* where (one line, with near me), then what: one-tap chips that scroll sideways on a phone */}
-      <div className="flex flex-col gap-3 rounded-xl bg-surface p-3 shadow-[0_1px_2px_rgba(19,42,51,0.06)]">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2">
           <PlacePicker lang={lang} regions={regions} picked={picked} />
           <NearButton lang={lang} picked={picked} />
         </div>
-        <nav aria-label={t.kind} className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] md:flex-wrap">
+        <nav aria-label={t.kind} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
           {[{ id: '', code: 'all', name_uz: t.anyKind, name_ru: t.anyKind }, ...categories.toSorted((a, b) => rank(a.code) - rank(b.code))].map((c) => {
             const on = kind === String(c.id)
             return (
               <Link key={c.id} href={href(base, picked, { kind: String(c.id) })} scroll={false} aria-current={on ? 'true' : undefined}
-                className={`${chip} ${on ? 'bg-accent text-white' : 'bg-tint text-ink hover:bg-[#d4e6e9]'}`}>
+                className={`${chip} ${on ? 'bg-accent font-semibold text-white' : 'bg-surface text-ink hover:bg-tint'}`}>
                 {c.code !== 'all' && <CategoryIcon code={c.code} className="size-4" />}
                 {name(c)}
               </Link>
@@ -128,15 +128,15 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
           })}
         </nav>
       </div>
-      {!found && <p role="alert" className="rounded-xl bg-surface px-5 py-4 text-muted">{t.error}</p>}
+      {!found && <p role="alert" className="rounded-[8px] bg-surface px-3 py-2 text-muted">{t.error}</p>}
       {found && (
         <section aria-live="polite" className="flex flex-col gap-3">
-          <div className="-my-1 flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-semibold text-muted">{t.count(found.total)}</p>
-            <SortSelect lang={lang} picked={picked} />
+            <SortTabs lang={lang} picked={picked} />
           </div>
           {found.items.length === 0 && (
-            <div className="flex flex-col items-start gap-2 rounded-xl border border-dashed border-line px-5 py-4">
+            <div className="flex flex-col items-start gap-2 rounded-[8px] border border-dashed border-line px-3 py-2">
               <p className="text-muted">{t.empty}</p>
               {regionOf && (
                 <Link href={href(base, picked, { place: `r${regionOf.id}` })} scroll={false} className="font-semibold text-accent hover:underline">
@@ -145,7 +145,7 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
               )}
             </div>
           )}
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-2 md:grid-cols-2">
             {found.items.map((s) => <ShopCard key={s.id} shop={s} lang={lang} />)}
           </div>
           {found.items.length < found.total && pages < 10 && (

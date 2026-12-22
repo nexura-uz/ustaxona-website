@@ -41,10 +41,10 @@ export function PlacePicker({ lang, regions, picked }: { lang: Lang; regions: Re
   return (
     <div className="relative min-w-0 flex-1">
       <button type="button" aria-expanded={open} onClick={() => { setRegion(current); setOpen(true) }}
-        className="flex h-12 w-full items-center gap-2 rounded-lg border border-line bg-surface px-3 text-left font-semibold hover:border-accent">
+        className="flex h-12 w-full items-center gap-2 rounded-[14px] border border-[#c3d2d7] bg-surface px-3 text-left font-semibold hover:border-accent">
         <MapPin className="size-5 flex-none text-accent" aria-hidden />
         <span className="sr-only">{t.place}: </span>
-        <span className="min-w-0 flex-1 truncate">{district ? name(district) : name(current)}</span>
+        <span className="min-w-0 flex-1 truncate">{district ? name(district) : t.whole(name(current))}</span>
         <ChevronDown className="size-5 flex-none text-muted" aria-hidden />
       </button>
       {open && (
@@ -109,7 +109,7 @@ export function NearButton({ lang, picked }: { lang: Lang; picked: Picked }) {
   return (
     <>
       <button type="button" onClick={find} disabled={state === 'locating'} aria-pressed={picked.sort === 'near'}
-        className="inline-flex h-12 flex-none items-center gap-2 rounded-lg px-3 font-semibold text-accent hover:bg-tint disabled:opacity-60 aria-pressed:bg-tint">
+        className="inline-flex h-12 flex-none items-center gap-2 rounded-[14px] border border-[#c3d2d7] bg-surface px-3 font-semibold text-accent hover:border-accent disabled:opacity-60 aria-pressed:bg-tint">
         <LocateFixed className="size-5" aria-hidden />
         {state === 'locating' ? <span>{t.locating}</span> : <><span className="md:hidden">{t.nearShort}</span><span className="hidden md:inline">{t.near}</span></>}
       </button>
@@ -118,19 +118,21 @@ export function NearButton({ lang, picked }: { lang: Lang; picked: Picked }) {
   )
 }
 
-// the order: small, beside the count, since people rarely change it
-export function SortSelect({ lang, picked }: { lang: Lang; picked: Picked }) {
+// the order: the app's buttons, the chosen one a white tab on a grey track
+export function SortTabs({ lang, picked }: { lang: Lang; picked: Picked }) {
   const t = CONTENT[lang].search
-  const router = useRouter()
   const sorts = ['best', 'fast', 'open', ...(picked.lat ? ['near'] : [])] as (keyof typeof t.sorts)[]
   return (
-    <label className="relative inline-flex items-center">
-      <span className="sr-only">{t.sort}</span>
-      <select value={picked.sort} onChange={(e) => router.replace(href(searchPath(lang), picked, { sort: e.target.value }), { scroll: false })}
-        className="h-10 appearance-none rounded-lg bg-transparent py-0 pr-8 pl-2 text-right text-sm font-semibold text-ink hover:bg-tint">
-        {sorts.map((s) => <option key={s} value={s}>{t.sorts[s]}</option>)}
-      </select>
-      <ChevronDown className="pointer-events-none absolute right-2 size-4 text-muted" aria-hidden />
-    </label>
+    <nav aria-label={t.sort} className="inline-flex max-w-full overflow-x-auto rounded-[14px] bg-tint p-0.5 [scrollbar-width:none]">
+      {sorts.map((s) => {
+        const on = picked.sort === s
+        return (
+          <Link key={s} href={href(searchPath(lang), picked, { sort: s })} replace scroll={false} aria-current={on ? 'true' : undefined}
+            className={`inline-flex h-8 flex-none items-center rounded-[12px] px-3 text-sm whitespace-nowrap pointer-coarse:h-10 ${on ? 'bg-surface font-semibold text-ink shadow-xs' : 'text-muted hover:text-ink'}`}>
+            {t.sorts[s]}
+          </Link>
+        )
+      })}
+    </nav>
   )
 }

@@ -32,17 +32,25 @@ function tashkentNow(): { day: number; time: string } {
 }
 
 // "Ochiq · 19:00 gacha", "Tushlikda · 14:00 da ochiladi", "Yopiq · ertaga 09:00 da ochiladi": can I go now?
-export function openState(h: Hours, lang: Lang): { open: boolean; text: string } {
+// `short` is the same for a small card: "19:00 gacha", "14:00 da", "Ertaga 09:00"
+type State = 'open' | 'lunch' | 'closed'
+export function openState(h: Hours, lang: Lang): { state: State; open: boolean; text: string; short: string } {
   const w = CONTENT[lang].search.hours
+  const say = (state: State, text: string, short: string) => ({ state, open: state === 'open', text, short })
   const { day, time } = tashkentNow()
   if (h.work_days[day] === '1' && h.opens_at <= time && time < h.closes_at) {
-    if (h.lunch_from && h.lunch_to && h.lunch_from <= time && time < h.lunch_to) return { open: false, text: w.atLunch(h.lunch_to) }
-    return { open: true, text: w.openUntil(h.lunch_from && time < h.lunch_from ? h.lunch_from : h.closes_at) }
+    if (h.lunch_from && h.lunch_to && h.lunch_from <= time && time < h.lunch_to) return say('lunch', w.atLunch(h.lunch_to), w.short.atLunch(h.lunch_to))
+    const until = h.lunch_from && time < h.lunch_from ? h.lunch_from : h.closes_at
+    return say('open', w.openUntil(until), w.short.openUntil(until))
   }
-  if (h.work_days[day] === '1' && time < h.opens_at) return { open: false, text: w.closedToday(h.opens_at) }
+  if (h.work_days[day] === '1' && time < h.opens_at) return say('closed', w.closedToday(h.opens_at), w.short.closedToday(h.opens_at))
   for (let k = 1; k <= 7; k++) {
     const next = (day + k) % 7
-    if (h.work_days[next] === '1') return { open: false, text: k === 1 ? w.closedTomorrow(h.opens_at) : w.closedDay(w.days[next], h.opens_at) }
+    if (h.work_days[next] === '1') {
+      return k === 1
+        ? say('closed', w.closedTomorrow(h.opens_at), w.short.closedTomorrow(h.opens_at))
+        : say('closed', w.closedDay(w.days[next], h.opens_at), `${w.days[next]} ${h.opens_at}`)
+    }
   }
-  return { open: false, text: '' }
+  return say('closed', '', '')
 }

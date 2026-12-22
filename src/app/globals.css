@@ -32,7 +32,8 @@
   --color-signal: var(--signal);
   --color-telegram: var(--telegram);
   --color-bubble: var(--bubble);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-oswald), var(--font-manrope);
 }
 
 html {

@@ -107,6 +107,13 @@ const uz = {
       closedToday: (t: string) => `Yopiq · bugun ${t} da ochiladi`,
       closedTomorrow: (t: string) => `Yopiq · ertaga ${t} da ochiladi`,
       closedDay: (day: string, t: string) => `Yopiq · ${day} ${t} da ochiladi`,
+      // on the small card, beside an icon
+      short: {
+        openUntil: (t: string) => `${t} gacha`,
+        atLunch: (t: string) => `${t} da`,
+        closedToday: (t: string) => `Bugun ${t}`,
+        closedTomorrow: (t: string) => `Ertaga ${t}`,
+      },
     },
     newShop: 'Yangi',
     busy: { free: 'Band emas', normal: 'Oʻrtacha band', busy: 'Hozir band' },
@@ -238,6 +245,13 @@ const ru: typeof uz = {
       closedToday: (t: string) => `Закрыто · откроется сегодня в ${t}`,
       closedTomorrow: (t: string) => `Закрыто · откроется завтра в ${t}`,
       closedDay: (day: string, t: string) => `Закрыто · откроется в ${day} в ${t}`,
+      // on the small card, beside an icon
+      short: {
+        openUntil: (t: string) => `до ${t}`,
+        atLunch: (t: string) => `в ${t}`,
+        closedToday: (t: string) => `Сегодня ${t}`,
+        closedTomorrow: (t: string) => `Завтра ${t}`,
+      },
     },
     newShop: 'Новая',
     busy: { free: 'Не загружена', normal: 'Средняя загрузка', busy: 'Сейчас загружена' },
