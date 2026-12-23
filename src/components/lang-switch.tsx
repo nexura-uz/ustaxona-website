@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import type { Lang } from '@/content'
 
-// the same page in the other language: Russian pages are the Uzbek ones under /ru, except the owners' page
-const TWINS: [string, string][] = [['/ustaxona-egalari', '/ru/vladeltsam'], ['/', '/ru']]
+// the same page in the other language: Russian pages are the Uzbek ones under /ru, except these
+const TWINS: [string, string][] = [['/ustaxona-egalari', '/ru/vladeltsam'], ['/maxfiylik', '/ru/konfidencialnost'], ['/', '/ru']]
 
 export function twin(path: string, to: Lang) {
   if ((path === '/ru' || path.startsWith('/ru/')) === (to === 'ru')) return path // already in that language

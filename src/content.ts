@@ -41,7 +41,63 @@ const uz = {
     visit: ['📍 Chilonzor tumani, 9-kvartal, Makro yonida', '🕘 Du–Sh 09:00–19:00, tushlik 13:00–14:00', '📞 +998 90 101 00 01'],
     map: '📍 Xaritada ochish',
   },
-  footer: { app: 'Ilova', bot: 'Telegram bot', by: 'Nexura mahsuloti' },
+  footer: {
+    by: 'Nexura mahsuloti',
+    lead: 'Ustaxonani toping. Qoʻngʻiroq qiling.',
+    kinds: 'Toshkentda taʼmir',
+    owners: 'Ustalar uchun',
+    add: 'Ustaxonangizni qoʻshing',
+    login: 'Ilovaga kirish',
+    bot: 'Telegram bot',
+    about: 'Ustaxona',
+    privacy: 'Maxfiylik siyosati',
+  },
+  // the privacy page (/maxfiylik). Only what the site, the app and the bot really do: change it when they change
+  privacy: {
+    title: 'Maxfiylik siyosati',
+    description: 'Ustaxona qaysi maʼlumotni oladi, nima uchun kerak va uni kim koʻradi.',
+    updated: 'Yangilandi: 23.12.2026',
+    sections: [
+      { title: 'Saytda', items: [
+        'Ustaxona qidirish uchun ism yoki raqam kerak emas.',
+        'Siz tanlagan joyni brauzeringiz eslab qoladi (cookie). Keyingi safar sayt shu joydan ochiladi.',
+        '«Menga yaqin»ni bossangiz, brauzer ruxsat soʻraydi. Joylashuvingiz faqat yaqin ustaxonani topish uchun kerak. Uni bazaga yozmaymiz.',
+        'Saytda reklama va kuzatuv dasturlari yoʻq.',
+      ] },
+      { title: 'Ilova va botda', items: [
+        'Botga raqamingizni yuborsangiz, telefon raqamingiz, ismingiz va Telegram ID raqamingizni saqlaymiz.',
+        'Ustaxona buyurtmangizni yozadi: ismingiz, raqamingiz, buyum, muammo, narx, toʻlov va qarz.',
+        'Siz qoʻygan baho va sharhni ham saqlaymiz.',
+        'Brauzeringizda kirish kaliti turadi. Shuning uchun har safar qayta kirmaysiz.',
+      ] },
+      { title: 'Nima uchun kerak', items: [
+        'Ilovaga kirishingiz uchun.',
+        'Ustaxona buyurtmangizni yuritishi uchun.',
+        'Buyurtmangiz haqida Telegramda xabar yuborish uchun.',
+      ] },
+      { title: 'Kim koʻradi', items: [
+        'Buyurtmangizni siz va oʻsha ustaxona koʻradi. Boshqa ustaxonalar koʻrmaydi.',
+        'Ustaxona raqamingizni toʻliq yozsa, siz botga bergan ismni koʻradi.',
+        'Bizning admin yordam berish va xatoni tuzatish uchun koʻra oladi.',
+        'Sharhingiz ustaxona sahifasida hammaga koʻrinadi. Yonida faqat ismingiz turadi.',
+        'Maʼlumotingizni sotmaymiz.',
+      ] },
+      { title: 'Ustaxona ochsangiz', items: [
+        'Ustaxona nomi, manzili, ish vaqti, narxlari va aloqa raqami internetda hammaga koʻrinadi.',
+        'Yashirish uchun «Ustaxonam»ni oching. «Hammaga koʻrinadi»ni oʻchiring.',
+        'Baʼzi ustaxonalarni ochiq manbalardan oʻzimiz qoʻshganmiz. Ustaxonangizni tuzatish yoki olib tashlash uchun bizga yozing.',
+      ] },
+      { title: 'Boshqa xizmatlar', items: [
+        'Xabarlar Telegram orqali boradi. Xarita Yandexda ochiladi. Sayt Vercel serverlarida ishlaydi.',
+        'Ularning oʻz qoidalari bor.',
+      ] },
+      { title: 'Maʼlumotni oʻchirish', items: [
+        'Maʼlumotingizni koʻrish, tuzatish yoki oʻchirish uchun bizga yozing.',
+        'Ustaxonangizni ilovada oʻzingiz oʻchira olasiz. «Ustaxonam»ni oching va eng pastga tushing.',
+      ] },
+    ],
+    write: 'Instagramda yozish',
+  },
   // the page for shop owners (/ustaxona-egalari)
   owners: {
     h1: 'Ustaxonangizni qoʻshing: bepul',
@@ -189,7 +245,62 @@ const ru: typeof uz = {
     visit: ['📍 Чиланзарский район, 9-квартал, рядом с Makro', '🕘 Пн–Сб 09:00–19:00, обед 13:00–14:00', '📞 +998 90 101 00 01'],
     map: '📍 Открыть на карте',
   },
-  footer: { app: 'Приложение', bot: 'Telegram-бот', by: 'Продукт Nexura' },
+  footer: {
+    by: 'Продукт Nexura',
+    lead: 'Найдите мастерскую. Позвоните.',
+    kinds: 'Ремонт в Ташкенте',
+    owners: 'Для мастеров',
+    add: 'Добавьте свою мастерскую',
+    login: 'Войти в приложение',
+    bot: 'Telegram-бот',
+    about: 'Ustaxona',
+    privacy: 'Политика конфиденциальности',
+  },
+  privacy: {
+    title: 'Политика конфиденциальности',
+    description: 'Какие данные получает Ustaxona, зачем они нужны и кто их видит.',
+    updated: 'Обновлено: 23.12.2026',
+    sections: [
+      { title: 'На сайте', items: [
+        'Чтобы искать мастерскую, имя и номер не нужны.',
+        'Выбранное место запоминает ваш браузер (cookie). В следующий раз сайт откроется на нём.',
+        'Если нажать «Рядом со мной», браузер спросит разрешение. Местоположение нужно только для поиска мастерской рядом. В базу мы его не записываем.',
+        'На сайте нет рекламы и программ слежения.',
+      ] },
+      { title: 'В приложении и боте', items: [
+        'Если вы отправили боту свой номер, мы храним номер телефона, имя и Telegram ID.',
+        'Мастерская записывает ваш заказ: имя, номер, вещь, проблему, цену, оплату и долг.',
+        'Мы храним и ваши оценки с отзывами.',
+        'В вашем браузере хранится ключ входа. Поэтому не нужно входить каждый раз.',
+      ] },
+      { title: 'Зачем это нужно', items: [
+        'Чтобы вы могли войти в приложение.',
+        'Чтобы мастерская вела ваш заказ.',
+        'Чтобы присылать вам в Telegram сообщения о заказе.',
+      ] },
+      { title: 'Кто это видит', items: [
+        'Ваш заказ видите вы и эта мастерская. Другие мастерские его не видят.',
+        'Если мастерская введёт ваш номер полностью, она увидит имя, которое вы дали боту.',
+        'Наш администратор может увидеть данные, чтобы помочь или исправить ошибку.',
+        'Ваш отзыв на странице мастерской видят все. Рядом стоит только ваше имя.',
+        'Мы не продаём ваши данные.',
+      ] },
+      { title: 'Если вы открыли мастерскую', items: [
+        'Название, адрес, часы работы, цены и контактный номер мастерской видят все в интернете.',
+        'Чтобы скрыть её, откройте «Мастерская». Выключите «Видна всем».',
+        'Некоторые мастерские мы добавили сами из открытых источников. Чтобы исправить или убрать свою, напишите нам.',
+      ] },
+      { title: 'Другие сервисы', items: [
+        'Сообщения приходят через Telegram. Карта открывается в Яндексе. Сайт работает на серверах Vercel.',
+        'У них свои правила.',
+      ] },
+      { title: 'Как удалить данные', items: [
+        'Чтобы посмотреть, исправить или удалить свои данные, напишите нам.',
+        'Мастерскую можно удалить самому в приложении. Откройте «Мастерская» и опуститесь в самый низ.',
+      ] },
+    ],
+    write: 'Написать в Instagram',
+  },
   owners: {
     h1: 'Добавьте свою мастерскую: бесплатно',
     lead: 'Клиенты найдут вас. Заказы и долги будут в одном месте.',
