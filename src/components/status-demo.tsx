@@ -7,9 +7,9 @@ import { type Content, STATUSES, type Status } from '@/content'
 // emoji included: they are the bot's own text. The lines inside the order card are the app's own table rules.
 const ICON: Record<Status, string> = { accepted: '📥', in_progress: '🔧', ready: '✅', handed_over: '🤝' }
 const PILL: Record<Status, string> = {
-  accepted: 'bg-white text-[#3b4a50]',
+  accepted: 'bg-white text-muted',
   in_progress: 'bg-white text-accent',
-  ready: 'bg-[#fff1d1] text-[#7a4a00]',
+  ready: 'bg-sun-soft text-sun-ink',
   handed_over: 'bg-white/85 text-muted',
 }
 const TIMES = ['10:02', '10:40', '15:18', '17:05']
@@ -24,11 +24,11 @@ export function StatusDemo({ t }: { t: Content['demo'] }) {
   const next = status !== 'handed_over' ? t.actions[status] : null
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-2">
+    <div className="grid items-start gap-3 lg:grid-cols-2">
       {/* the shop's side: one order in the app */}
-      <figure className="flex flex-col gap-3">
-        <figcaption className="text-sm text-muted">{t.shop}</figcaption>
-        <div className="overflow-hidden rounded-xl bg-surface shadow-[0_1px_2px_rgba(19,42,51,0.06)]">
+      <figure className="flex flex-col gap-1.5">
+        <figcaption className="self-start rounded-md bg-paper px-1 text-sm text-muted">{t.shop}</figcaption>
+        <div className="overflow-hidden rounded-[8px] bg-surface shadow-[0_1px_4px_rgb(27_58_107/0.28)]">
           {/* the app's order head: the number leads, the logo's four steps under it, "ready" in saffron */}
           <div className="flex flex-col gap-3 bg-accent p-4 text-white">
             <div className="flex items-center gap-3">
@@ -41,7 +41,7 @@ export function StatusDemo({ t }: { t: Content['demo'] }) {
             </div>
             <div className="grid grid-cols-4 gap-1" aria-hidden>
               {STATUSES.map((s, i) => (
-                <span key={s} className={`h-1.5 rounded-full transition-colors duration-300 ${i > at ? 'bg-white/25' : s === 'ready' ? 'bg-[#ffc56b]' : 'bg-white'}`} />
+                <span key={s} className={`h-1.5 rounded-full transition-colors duration-300 ${i > at ? 'bg-white/25' : s === 'ready' ? 'bg-sun' : 'bg-white'}`} />
               ))}
             </div>
           </div>
@@ -62,7 +62,7 @@ export function StatusDemo({ t }: { t: Content['demo'] }) {
               </div>
             )}
             <button type="button" onClick={() => setAt(next ? at + 1 : 0)}
-              className={`h-11 self-start rounded-lg px-5 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${next ? 'bg-accent text-white hover:bg-[#08636e]' : 'bg-tint hover:bg-line'}`}>
+              className={`h-10 self-start rounded-lg px-5 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${next ? 'bg-accent text-white hover:bg-deep' : 'bg-tint hover:bg-line'}`}>
               {next ?? t.restart}
             </button>
           </div>
@@ -70,9 +70,9 @@ export function StatusDemo({ t }: { t: Content['demo'] }) {
       </figure>
 
       {/* the customer's side: what reaches them in Telegram, one message per step */}
-      <figure className="flex flex-col gap-3">
-        <figcaption className="text-sm text-muted">{t.chat}</figcaption>
-        <div className="flex min-h-80 flex-col gap-3 rounded-xl bg-telegram p-4" aria-live="polite">
+      <figure className="flex flex-col gap-1.5">
+        <figcaption className="self-start rounded-md bg-paper px-1 text-sm text-muted">{t.chat}</figcaption>
+        <div className="flex min-h-80 flex-col gap-3 rounded-[8px] bg-telegram p-4" aria-live="polite">
           <span className="self-center rounded-full bg-black/10 px-3 py-0.5 text-sm text-ink/70">{t.bot}</span>
           {STATUSES.slice(0, at + 1).map((s, i) => (
             <div key={s} className="max-w-[22rem] rounded-2xl rounded-bl-md bg-bubble px-3.5 py-2.5 leading-snug">

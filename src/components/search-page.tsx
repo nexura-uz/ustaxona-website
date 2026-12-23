@@ -1,8 +1,8 @@
 import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
-import { CategoryIcon } from '@/components/category-icon'
+import { type ReactNode, Suspense } from 'react'
+import { KindPicture, OnShelf, SHELF_ITEM, shortName, sortKinds } from '@/components/category-icon'
 import { NearButton, Pending, PlacePicker, SortTabs } from '@/components/search-form'
 import { ShopCard } from '@/components/shop-card'
 import { SiteFooter, SiteHeader, WRAP, ownersPath, searchPath } from '@/components/site-chrome'
@@ -21,8 +21,8 @@ export type At = { kind: string; place: string }
 export function SearchPage({ lang, searchParams, at }: { lang: Lang; searchParams: Promise<Params>; at?: Promise<At> }) {
   return (
     <>
-      <SiteHeader lang={lang} twins={{ uz: '/', ru: '/ru' }} />
-      <main className={`${WRAP} group/search flex flex-col gap-4 pt-6 pb-16 md:pt-8`}>
+      <SiteHeader lang={lang} twins={{ uz: '/', ru: '/ru' }} sky />
+      <main className="wood group/search flex-1 pb-8">
         <Suspense fallback={<Waiting />}>
           <Results lang={lang} searchParams={searchParams} at={at} />
         </Suspense>
@@ -34,21 +34,27 @@ export function SearchPage({ lang, searchParams, at }: { lang: Lang; searchParam
 
 function Waiting() {
   return (
-    <div className="flex flex-col gap-4" aria-hidden>
-      <div className="h-8 w-2/3 rounded-lg bg-surface" />
-      <div className="h-12 rounded-[14px] bg-surface" />
-      {[0, 1, 2].map((i) => <div key={i} className="h-26 rounded-[8px] bg-surface/70" />)}
+    <div aria-hidden>
+      <Band>
+        <div className="h-10 rounded-lg bg-surface" />
+        <div className="h-24 md:h-52" />
+      </Band>
+      <div className={`${WRAP} pt-7`}><div className="notebook relative h-96 rounded-lg" /></div>
+    </div>
+  )
+}
+
+// The light blue top of the search: where, and the shelf, with air above them; only a list page has a title here.
+function Band({ title, children }: { title?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="bg-linear-to-b from-sky to-ground">
+      <div className={`${WRAP} flex flex-col gap-3 pb-4 md:pb-5 ${title ? 'pt-1' : 'pt-8 md:pt-14'}`}>{title}{children}</div>
     </div>
   )
 }
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? ''
 const named = (lang: Lang) => (x: { name_uz: string; name_ru: string }) => (lang === 'ru' ? x.name_ru : x.name_uz)
-
-// the kinds of repair by how often people need them, so the common ones are first in the row (others after them)
-const COMMON = ['phone', 'laptop', 'washing_machine', 'fridge', 'air_conditioner', 'tv', 'car', 'microwave',
-  'vacuum_cleaner', 'water_heater', 'gas_stove', 'printer']
-const rank = (code: string | null) => (COMMON.indexOf(code ?? '') + COMMON.length + 1) % (COMMON.length + 1)
 
 // the place: "r<id>" is a whole region, "d<id>" one district; Tashkent city by default
 function placeQuery(place: string, regions: Region[]): { region_id: string } | { district_id: string } {
@@ -106,66 +112,76 @@ async function Results({ lang, searchParams, at }: { lang: Lang; searchParams: P
   const withShops = await getDirectory().then(
     (rows) => [...new Set(rows.filter((r) => !kind || String(r.category_id) === kind).map((r) => r.district_id))], () => null)
   const regionOf = regions.find((r) => r.districts.some((d) => `d${d.id}` === place))
-  const chip = 'flex h-10 flex-none items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap transition-colors has-data-pending:bg-accent has-data-pending:text-white'
   const waiting = 'transition-opacity group-has-data-pending/search:opacity-40'
   return (
     <>
-      <h1 className="font-display text-2xl font-bold text-balance">
-        {list ? listTitle(lang, list.category, list.district ?? list.region) : t.h1}
-      </h1>
-      {/* where (one line, with near me), then what: one-tap chips that scroll sideways on a phone */}
-      <div className="flex flex-col gap-4">
+      {/* where (one line, with near me), then what: the broken thing on the shelf, one button with its name; the shelf
+          scrolls sideways on a phone */}
+      {!list && <h1 className="sr-only">{t.h1}</h1>}
+      <Band title={list && (
+        <h1 className="text-2xl leading-tight font-extrabold text-balance md:text-3xl">
+          {listTitle(lang, list.category, list.district ?? list.region)}
+        </h1>
+      )}>
         <div className="flex flex-wrap items-center gap-2">
           <PlacePicker lang={lang} regions={regions} picked={picked} withShops={withShops} />
           <NearButton lang={lang} picked={picked} />
         </div>
-        <nav aria-label={t.kind} className="group/kinds -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
-          {[{ id: '', code: 'all', name_uz: t.anyKind, name_ru: t.anyKind }, ...categories.toSorted((a, b) => rank(a.code) - rank(b.code))].map((c) => {
+        <nav aria-label={t.kind} className="group/kinds -mx-4 flex gap-2 overflow-x-auto px-4 pt-1 pb-1.5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 lg:grid-cols-7 md:overflow-visible md:px-0">
+          {[{ id: '', code: 'all', name_uz: t.anyKind, name_ru: t.anyKind }, ...sortKinds(categories)].map((c) => {
             const on = kind === String(c.id)
+            // the chosen one is dark blue at once on a tap (data-pending), and the one before it lets go
+            const label = on
+              ? 'bg-ink text-white group-has-data-pending/kinds:not-group-has-data-pending/kind:bg-surface group-has-data-pending/kinds:not-group-has-data-pending/kind:text-ink'
+              : 'group-has-data-pending/kind:bg-ink group-has-data-pending/kind:text-white'
             return (
               <Link key={c.id} href={href(base, picked, { kind: String(c.id) })} scroll={false} aria-current={on ? 'true' : undefined}
-                className={`${chip} ${on ? 'bg-accent font-semibold text-white group-has-data-pending/kinds:not-has-data-pending:bg-surface group-has-data-pending/kinds:not-has-data-pending:text-ink' : 'bg-surface text-ink hover:bg-tint'}`}>
-                {c.code !== 'all' && <CategoryIcon code={c.code} className="size-4" />}
-                {name(c)}<Pending />
+                title={name(c)} className={`${SHELF_ITEM} hover:shadow-[0_3px_10px_rgb(27_58_107/0.4)] md:w-auto`}>
+                <OnShelf code={c.code} className={label}>{shortName(c, lang)}<Pending /></OnShelf>
               </Link>
             )
           })}
         </nav>
-      </div>
-      {!found && <p role="alert" className="rounded-[8px] bg-surface px-3 py-2 text-muted">{t.error}</p>}
-      {found && (
-        <section aria-live="polite" className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className={`text-sm font-semibold text-muted ${waiting}`}>{t.count(found.total)}</p>
-            <SortTabs lang={lang} picked={picked} />
-          </div>
-          {found.items.length === 0 && (
-            <div className="flex flex-col items-start gap-2 rounded-[8px] border border-dashed border-line px-3 py-2">
-              <p className="text-muted">{t.empty}</p>
-              {regionOf && (
-                <Link href={href(base, picked, { place: `r${regionOf.id}` })} scroll={false} className="font-semibold text-accent hover:underline">
-                  {t.wider(named(lang)(regionOf))}<Pending />
-                </Link>
-              )}
+      </Band>
+      <div className={`${WRAP} flex flex-col gap-4 pt-7 max-md:px-2.5`}>
+        {!found && <p role="alert" className="rounded-[8px] bg-surface px-3 py-2 text-muted">{t.error}</p>}
+        {found && (
+          <section aria-live="polite" className="notebook relative flex flex-col gap-3 rounded-lg px-2.5 pt-6 pb-5 md:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className={`rounded-md bg-paper px-1 leading-tight ${waiting}`}>
+                <h2 className="font-bold">{found.total ? t.pick : t.count(0)}</h2>
+                {found.total > 0 && <p className="text-sm text-muted">{t.count(found.total)}</p>}
+              </div>
+              <SortTabs lang={lang} picked={picked} />
             </div>
-          )}
-          {/* a new search is a new list (the key), so its cards come in softly; "more" only adds to the same one */}
-          <div key={`${kind}|${place}|${sort}`} className={`grid animate-appear grid-cols-1 gap-2 md:grid-cols-2 ${waiting}`}>
-            {found.items.map((s) => <ShopCard key={s.id} shop={s} lang={lang} kind={kind} />)}
-          </div>
-          {found.items.length < found.total && pages < 10 && (
-            <Link href={`${href(base, picked, {})}&page=${pages + 1}`} scroll={false} className="inline-flex h-12 items-center self-center rounded-lg border-2 border-accent px-6 font-semibold text-accent hover:bg-tint">
-              {t.more}<Pending />
-            </Link>
-          )}
-        </section>
-      )}
-      {list && <Nearby lang={lang} list={list} categories={categories} />}
-      {/* for shop owners: a quiet line, the page belongs to the people looking for a repair */}
-      <p className="mt-4 text-center text-[15px] text-muted">
-        {t.ownersLine}{' '}
-        <Link href={ownersPath(lang)} className="font-semibold whitespace-nowrap text-accent hover:underline">{t.ownersAdd} →</Link>
-      </p>
+            {found.items.length === 0 && (
+              <div className="flex flex-col items-start gap-2 rounded-[8px] bg-surface px-3 py-3 shadow-[0_1px_4px_rgb(27_58_107/0.28)]">
+                <p className="text-muted">{t.empty}</p>
+                {regionOf && (
+                  <Link href={href(base, picked, { place: `r${regionOf.id}` })} scroll={false} className="font-semibold text-accent hover:underline">
+                    {t.wider(named(lang)(regionOf))}<Pending />
+                  </Link>
+                )}
+              </div>
+            )}
+            {/* a new search is a new list (the key), so its cards come in softly; "more" only adds to the same one */}
+            <div key={`${kind}|${place}|${sort}`} className={`grid animate-appear grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3 ${waiting}`}>
+              {found.items.map((s) => <ShopCard key={s.id} shop={s} lang={lang} kind={kind} />)}
+            </div>
+            {found.items.length < found.total && pages < 10 && (
+              <Link href={`${href(base, picked, {})}&page=${pages + 1}`} scroll={false} className="tap inline-flex h-10 items-center self-center rounded-lg bg-ink px-5 text-[15px] font-semibold text-white hover:bg-deep">
+                {t.more}<Pending />
+              </Link>
+            )}
+          </section>
+        )}
+        {list && <Nearby lang={lang} list={list} categories={categories} />}
+        {/* for shop owners: one low strip after the shops, the page belongs to the people looking for a repair */}
+        <Link href={ownersPath(lang)} className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-lg bg-ink px-4 py-3 text-white hover:bg-deep md:px-6">
+          <span className="font-bold">{t.ownersLine}</span>
+          <span className="rounded-lg bg-sun px-3.5 py-1.5 text-sm font-bold whitespace-nowrap text-ink">{t.ownersAdd} →</span>
+        </Link>
+      </div>
     </>
   )
 }
@@ -201,8 +217,8 @@ async function Nearby({ lang, list, categories }: {
           <h2 className="font-bold">{t.otherKinds(name(list.district ?? list.region))}</h2>
           <div className="flex flex-wrap gap-2">
             {kinds.map((c) => (
-              <Link key={c.id} href={`${root}/${c.slug}/${(list.district ?? list.region).slug}`} className={`${link} inline-flex items-center gap-2`}>
-                <CategoryIcon code={c.code} className="size-4 text-accent" />{name(c)}
+              <Link key={c.id} href={`${root}/${c.slug}/${(list.district ?? list.region).slug}`} className="inline-flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-1.5 text-sm font-medium hover:text-accent">
+                <KindPicture code={c.code} size={28} />{name(c)}
               </Link>
             ))}
           </div>

@@ -3,6 +3,7 @@ export type Lang = 'uz' | 'ru'
 
 export const BOT_URL = 'https://t.me/ustaxonauz_bot?start'
 export const APP_URL = 'https://app.ustaxona.uz'
+export const INSTAGRAM_URL = 'https://www.instagram.com/ustaxona.uz_/'
 export const NEXURA_URL = 'https://nexura.uz'
 
 export const STATUSES = ['accepted', 'in_progress', 'ready', 'handed_over'] as const
@@ -14,7 +15,7 @@ const uz = {
     'Hamma buyurtmalar bir joyda. Mijoz qarzi ham shu yerda. Mijoz Telegramda xabar oladi. Pul toʻlamaysiz.',
   demo: {
     title: 'Mijoz har qadamni koʻradi',
-    text: 'Usta tugmani bosadi. Mijozga darrov Telegramda xabar keladi. Ish tayyor boʻlsa, xabarda manzil va xarita boʻladi. Tugmani bosib koʻring.',
+    text: 'Tugmani bosing. Mijozga qanday xabar borishini koʻrasiz.',
     shop: 'Ustaxona ilovasi',
     chat: 'Mijozning Telegrami',
     bot: 'Ustaxona bot',
@@ -44,12 +45,12 @@ const uz = {
   // the page for shop owners (/ustaxona-egalari)
   owners: {
     h1: 'Ustaxonangizni qoʻshing: bepul',
-    lead: 'Hamma buyurtmalar va mijozlar bir joyda. Mijozlar sizni topadi. Ish qachon tayyor boʻlishini ular Telegramda biladi.',
+    lead: 'Mijozlar sizni topadi. Buyurtmalar va qarzlar bir joyda turadi.',
     start: 'Telegram botda boshlash',
     login: 'Ilovaga kirish',
     see: 'Mijozlar sizni shunday koʻradi',
     seeNote: 'Manzil, vaqt va narxni oʻzingiz yozasiz. Baholarni mijozlar qoʻyadi.',
-    stepsTitle: 'Qanday boshlash',
+    stepsTitle: '3 qadamda boshlang',
     steps: [
       'Botga raqamingizni yuboring.',
       'Ilovada «Ustaxona ochish»ni bosing.',
@@ -64,7 +65,6 @@ const uz = {
       { icon: 'label', title: 'Qurilmaga yorliq', text: 'Buyumga raqam yopishtirasiz. Uni javondan tez topasiz.' },
       { icon: 'reviews', title: 'Mijoz bahosi', text: 'Mijoz 1–5 yulduz qoʻyadi.' },
     ],
-    appAlt: 'Telefondagi ilova: buyurtmalar roʻyxati',
     faqTitle: 'Savollar',
     faq: [
       { q: 'Bepulmi?', a: 'Ha, hozir toʻliq bepul.' },
@@ -92,8 +92,9 @@ const uz = {
     nearShort: 'Yaqin',
     locating: 'Joylashuv aniqlanmoqda…',
     noLocation: 'Joylashuv aniqlanmadi. Tumanni tanlang.',
+    pick: 'Ustaxonani tanlang',
     count: (n: number) => `${n} ta ustaxona`,
-    empty: 'Bu yerda hozircha ustaxona yoʻq.',
+    empty: 'Bu yerda hozircha ustaxona yoʻq. Boshqa joyni tanlang.',
     wider: (region: string) => `Butun ${region} boʻyicha qidirish`, // a city is not a viloyat
     error: 'Yuklab boʻlmadi. Sahifani yangilang.',
     more: 'Yana koʻrsatish',
@@ -103,6 +104,7 @@ const uz = {
     hours: {
       days: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'],
       lunch: 'tushlik',
+      off: 'Dam',
       openUntil: (t: string) => `Ochiq · ${t} gacha`,
       atLunch: (t: string) => `Tushlikda · ${t} da ochiladi`,
       closedToday: (t: string) => `Yopiq · bugun ${t} da ochiladi`,
@@ -122,7 +124,7 @@ const uz = {
     from: (price: string) => `${price} soʻmdan`,
     km: (d: string) => `${d} km`,
     owners: 'Ustalar uchun',
-    ownersLine: 'Ustaxonangiz bormi?',
+    ownersLine: 'Ustaxonangizni qoʻshing',
     // list pages (/telefon-va-planshet/chilonzor-tumani): «Chilonzor tumanida telefon va planshet taʼmiri»
     listH1: (kind: string, place: string) => `${place}da ${kind.toLowerCase()} taʼmiri`,
     listDescription: (kind: string, place: string) => `${place}da ${kind.toLowerCase()} taʼmiri: narx, ish vaqti, baho, telefon va xarita.`,
@@ -132,7 +134,7 @@ const uz = {
     toSearch: 'Ustaxonalarni qidirish',
     otherPlaces: (kind: string) => `${kind} taʼmiri boshqa tumanlarda`,
     otherKinds: (place: string) => `${place}da yana`,
-    ownersAdd: 'Bepul qoʻshing',
+    ownersAdd: 'Bepul boshlash',
     login: 'Kirish',
   },
   // a shop's own page (/s/12-texno-usta)
@@ -142,9 +144,14 @@ const uz = {
     reviewsN: (n: number) => `${n} ta baho`,
     newShop: 'Yangi ustaxona',
     what: 'Nimalarni taʼmirlaydi',
+    where: 'Manzil',
+    when: 'Ish vaqti',
+    others: 'Boshqa ustaxonalar',
     services: 'Xizmatlar va narxlar',
     pricesNote: 'Bu narxlar taxminiy. Aniq narxni usta koʻrib aytadi.',
     reviews: 'Mijozlar sharhlari',
+    noReviews: 'Hali baho yoʻq.',
+    askPrice: 'Qoʻngʻiroq qiling va narxini soʻrang.',
     title: (name: string, kinds: string, place: string) => `${name}: ${kinds} taʼmiri, ${place}`,
     description: (name: string, place: string) => `${name}, ${place}: manzil, ish vaqti, narxlar va sharhlar.`,
   },
@@ -156,7 +163,7 @@ const ru: typeof uz = {
     'Все заказы в одном месте. Долги клиентов тоже здесь. Клиент получает сообщения в Telegram. Платить не нужно.',
   demo: {
     title: 'Клиент видит каждый шаг',
-    text: 'Мастер нажимает кнопку. Клиенту сразу приходит сообщение в Telegram. Когда ремонт готов, в сообщении есть адрес и карта. Нажмите кнопку и посмотрите.',
+    text: 'Нажмите кнопку. Вы увидите, какое сообщение получит клиент.',
     shop: 'Приложение мастерской',
     chat: 'Telegram клиента',
     bot: 'Ustaxona бот',
@@ -185,12 +192,12 @@ const ru: typeof uz = {
   footer: { app: 'Приложение', bot: 'Telegram-бот', by: 'Продукт Nexura' },
   owners: {
     h1: 'Добавьте свою мастерскую: бесплатно',
-    lead: 'Все заказы и клиенты в одном месте. Клиенты находят вас. Когда ремонт будет готов, они узнают в Telegram.',
+    lead: 'Клиенты найдут вас. Заказы и долги будут в одном месте.',
     start: 'Начать в Telegram-боте',
     login: 'Войти в приложение',
     see: 'Так вас видят клиенты',
     seeNote: 'Адрес, часы и цены вы пишете сами. Оценки ставят клиенты.',
-    stepsTitle: 'Как начать',
+    stepsTitle: 'Начните за 3 шага',
     steps: [
       'Отправьте боту свой номер.',
       'В приложении нажмите «Открыть мастерскую».',
@@ -205,7 +212,6 @@ const ru: typeof uz = {
       { icon: 'label', title: 'Ярлык на устройство', text: 'Наклейте номер на вещь. Её легко найти на полке.' },
       { icon: 'reviews', title: 'Оценка клиента', text: 'Клиент ставит 1–5 звёзд.' },
     ],
-    appAlt: 'Приложение на телефоне: список заказов',
     faqTitle: 'Вопросы',
     faq: [
       { q: 'Это бесплатно?', a: 'Да, сейчас полностью бесплатно.' },
@@ -232,8 +238,9 @@ const ru: typeof uz = {
     nearShort: 'Рядом',
     locating: 'Определяем местоположение…',
     noLocation: 'Не удалось определить место. Выберите район.',
+    pick: 'Выберите мастерскую',
     count: (n: number) => `Мастерских: ${n}`,
-    empty: 'Здесь пока нет мастерских.',
+    empty: 'Здесь пока нет мастерских. Выберите другое место.',
     wider: (region: string) => `Искать везде: ${region}`,
     error: 'Не загрузилось. Обновите страницу.',
     more: 'Показать ещё',
@@ -242,6 +249,7 @@ const ru: typeof uz = {
     hours: {
       days: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
       lunch: 'обед',
+      off: 'Вых.',
       openUntil: (t: string) => `Открыто · до ${t}`,
       atLunch: (t: string) => `Обед · откроется в ${t}`,
       closedToday: (t: string) => `Закрыто · откроется сегодня в ${t}`,
@@ -261,7 +269,7 @@ const ru: typeof uz = {
     from: (price: string) => `от ${price} сум`,
     km: (d: string) => `${d} км`,
     owners: 'Для мастеров',
-    ownersLine: 'У вас есть мастерская?',
+    ownersLine: 'Добавьте свою мастерскую',
     listH1: (kind: string, place: string) => `Ремонт: ${kind.toLowerCase()} — ${place}`,
     listDescription: (kind: string, place: string) => `Ремонт (${kind.toLowerCase()}) — ${place}: цены, часы работы, оценки, телефон и карта.`,
     nearby: 'Похожие страницы',
@@ -270,7 +278,7 @@ const ru: typeof uz = {
     toSearch: 'Искать мастерские',
     otherPlaces: (kind: string) => `${kind}: ремонт в других районах`,
     otherKinds: (place: string) => `Ещё ремонт — ${place}`,
-    ownersAdd: 'Добавьте бесплатно',
+    ownersAdd: 'Начать бесплатно',
     login: 'Войти',
   },
   shop: {
@@ -279,9 +287,14 @@ const ru: typeof uz = {
     reviewsN: (n: number) => `оценок: ${n}`,
     newShop: 'Новая мастерская',
     what: 'Что ремонтирует',
+    where: 'Адрес',
+    when: 'Часы работы',
+    others: 'Другие мастерские',
     services: 'Услуги и цены',
     pricesNote: 'Это примерные цены. Точную цену мастер скажет, когда посмотрит.',
     reviews: 'Отзывы клиентов',
+    noReviews: 'Оценок пока нет.',
+    askPrice: 'Позвоните и спросите цену.',
     title: (name: string, kinds: string, place: string) => `${name}: ремонт (${kinds}), ${place}`,
     description: (name: string, place: string) => `${name}, ${place}: адрес, часы работы, цены и отзывы.`,
   },

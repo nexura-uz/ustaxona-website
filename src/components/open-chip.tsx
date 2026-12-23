@@ -17,7 +17,7 @@ export function OpenChip({ hours, lang, className = '' }: { hours: Hours; lang: 
   if (!now) return null
   const { open, text } = now
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[13px] font-semibold whitespace-nowrap ${open ? 'bg-[#e4f3ea] text-[#1e7a4c]' : 'bg-tint text-muted'} ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[13px] font-semibold whitespace-nowrap ${open ? 'bg-open-soft text-open' : 'bg-surface text-muted'} ${className}`}>
       <span className="size-1.5 rounded-full bg-current" aria-hidden />{text}
     </span>
   )

@@ -2,7 +2,7 @@
 
 import { BadgeCheck, Clock, Coffee, MapPin, Moon, Phone, Star } from 'lucide-react'
 import Link from 'next/link'
-import { KindsBox, sortKinds } from '@/components/category-icon'
+import { KindsBox, shortName, sortKinds } from '@/components/category-icon'
 import { useOpenState } from '@/components/open-chip'
 import { CONTENT, type Lang } from '@/content'
 import type { Shop } from '@/lib/api'
@@ -22,15 +22,15 @@ export function ShopCard({ shop, lang, kind, preview }: { shop: Shop; lang: Lang
   const first = kinds.find((c) => String(c.id) === kind) ?? kinds[0]
   const now = useOpenState(shop.hours, lang) // null in the server's HTML: only the browser knows when it is read
   const Icon = STATE_ICON[now?.state ?? 'closed']
-  // 36px to the eye; the invisible frame around it gives a thumb its 44px
-  const round = "relative inline-flex size-9 items-center justify-center rounded-full border after:absolute after:-inset-[5px] after:content-['']"
+  // 32px to the eye; the invisible frame around it gives a thumb its 44px
+  const round = "relative inline-flex size-8 items-center justify-center rounded-full border after:absolute after:-inset-1.5 after:content-['']"
   const quiet = 'border-line bg-surface text-ink hover:bg-tint'
   const text = (
     <>
       <KindsBox kinds={shop.categories ?? []} lang={lang} />
       <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
         <span className="flex max-w-full items-center gap-2">
-          <span className="min-w-0 truncate text-[15px] font-semibold">{shop.name}</span>
+          <span className="min-w-0 truncate text-[15px] font-bold">{shop.name}</span>
           {shop.checked && (
             <span role="img" aria-label={t.checked} title={t.checked} className="flex-none">
               <BadgeCheck className="size-5 fill-accent text-white" aria-hidden />
@@ -51,7 +51,7 @@ export function ShopCard({ shop, lang, kind, preview }: { shop: Shop; lang: Lang
         <span className="flex max-w-full flex-wrap gap-x-1.5 text-[13px] text-muted">
           {first && (
             <span className="whitespace-nowrap text-ink">
-              {lang === 'ru' ? first.name_ru : first.name_uz}{kinds.length > 1 && ` +${kinds.length - 1}`}
+              {shortName(first, lang)}{kinds.length > 1 && ` +${kinds.length - 1}`}
             </span>
           )}
           <span className="truncate">{district}</span>
@@ -59,7 +59,7 @@ export function ShopCard({ shop, lang, kind, preview }: { shop: Shop; lang: Lang
         </span>
         {/* the empty pill keeps its place until the browser fills it, so the list doesn't jump */}
         <span className="flex flex-wrap gap-1.5">
-          <span title={now?.text} className={`inline-flex min-h-5 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${now ? '' : 'invisible'} ${now?.open ? 'bg-[#e4f3ea] text-[#1e7a4c]' : 'bg-tint text-muted'}`}>
+          <span title={now?.text} className={`inline-flex min-h-5 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${now ? '' : 'invisible'} ${now?.open ? 'bg-open-soft text-open' : 'bg-tint text-muted'}`}>
             <Icon className="size-3.5" aria-hidden />
             <span className="num" aria-hidden>{now?.short}</span>
             <span className="sr-only">{now?.text}</span>
@@ -70,7 +70,7 @@ export function ShopCard({ shop, lang, kind, preview }: { shop: Shop; lang: Lang
   )
   const textClass = 'flex min-w-0 flex-1 items-center gap-3'
   return (
-    <article className="flex items-center gap-3 rounded-[8px] border border-line bg-surface px-3 py-2.5">
+    <article className="flex items-center gap-3 rounded-[8px] bg-surface px-3 py-2.5 shadow-[0_1px_4px_rgb(27_58_107/0.28)]">
       {preview ? <div className={textClass}>{text}</div> : (
         <Link href={`${lang === 'ru' ? '/ru' : ''}/s/${shop.id}-${shop.slug}`} className={textClass}>{text}</Link>
       )}
@@ -83,7 +83,7 @@ export function ShopCard({ shop, lang, kind, preview }: { shop: Shop; lang: Lang
         )}
         {shop.phone && (
           <a href={`tel:${shop.phone}`} aria-label={`${t.call}: ${phone(shop.phone)}`} title={t.call}
-            className={`${round} ${now?.open ? 'border-transparent bg-accent text-white hover:bg-[#08636e]' : quiet}`}>
+            className={`${round} ${now?.open ? 'border-transparent bg-accent text-white hover:bg-deep' : quiet}`}>
             <Phone className="size-3.5" aria-hidden />
           </a>
         )}

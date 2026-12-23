@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-/* the app's own palette ("Feruza"), so the page and the screenshots read as one thing. Light only. */
+/* The palette (2026-12-23): ten steps of one dark blue, 700 is the brand's own. Text on white or 50 needs 600 or
+   darker; 500 only for large text and pictures; white text needs 500 or darker. Red is never a main colour. Light only. */
 :root {
-  --ground: #f4f8f9;
+  --blue-50: #f0f6ff;
+  --blue-100: #dae7fc;
+  --blue-200: #bdd4f7;
+  --blue-300: #95b7ec;
+  --blue-400: #6894da;
+  --blue-500: #4272be;
+  --blue-600: #2a5496;
+  --blue-700: #1b3a6b;
+  --blue-800: #122b54;
+  --blue-900: #0b1d3b;
+
+  --ground: var(--blue-50); /* the page */
+  --sky: var(--blue-100); /* the top of the search */
+  --tint: var(--blue-100); /* quiet pills and tabs */
+  --line: var(--blue-200);
+  --hue: var(--blue-500);
+  --ink: var(--blue-700); /* text */
+  --accent: var(--blue-700); /* buttons */
+  --deep: var(--blue-800); /* a button under the mouse */
+  --night: var(--blue-900); /* the footer */
+  --muted: #4a5a74; /* second-line text: the same blue, greyed */
   --surface: #ffffff;
-  --ink: #132a33;
-  --muted: #55686f;
-  --line: #dce6e9;
-  --tint: #e3eef0;
-  --accent: #0a7c8a;
-  --hue: #0d8e9b;
-  --signal: #cc7400;
+
+  /* helpers, in small spots */
+  --sun: #f3b63f; /* the one loud colour, only under dark blue text; also the stars */
+  --sun-soft: #fdf0d3;
+  --sun-ink: #7a4a00;
+  --open: #1e7a4c; /* open now, ready */
+  --open-soft: #e4f3ea;
+  --signal: #d98a00;
+  --paper: #fffdf6; /* the notebook */
   --telegram: #dfe9ef;
   --bubble: #ffffff;
 }
 
 @theme inline {
-    /* thinner look (user, 2026-12-10): every weight one step lighter, body text 300 */
-    --font-weight-normal: 300;
-    --font-weight-medium: 400;
-    --font-weight-semibold: 500;
-    --font-weight-bold: 600;
   --color-ground: var(--ground);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
@@ -30,10 +48,18 @@
   --color-accent: var(--accent);
   --color-hue: var(--hue);
   --color-signal: var(--signal);
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
+  --color-deep: var(--deep);
+  --color-night: var(--night);
+  --color-sun-soft: var(--sun-soft);
+  --color-sun-ink: var(--sun-ink);
+  --color-open: var(--open);
+  --color-open-soft: var(--open-soft);
+  --color-paper: var(--paper);
   --color-telegram: var(--telegram);
   --color-bubble: var(--bubble);
   --font-sans: var(--font-manrope);
-  --font-display: var(--font-oswald), var(--font-manrope);
   --animate-appear: appear 0.2s ease-out;
   @keyframes appear {
     from {
@@ -51,11 +77,40 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-weight: 300;
 }
 
 .num {
   font-variant-numeric: tabular-nums;
+}
+
+/* real things (2026-12-23), only these three: a wooden shelf and table, a squared notebook page with metal rings.
+   Buttons, fields and texts on them stay plain. */
+.wood {
+  background: linear-gradient(#e2ccab, #d3b78f 40rem);
+}
+.ledge {
+  background: linear-gradient(#e3b884, #c8925a 40%, #a8713c);
+}
+/* a shop's striped awning, blue and white, each stripe rounded at the bottom */
+.awning {
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='30'%3E%3Cpath fill='%232a5496' d='M0 0h28v18a14 12 0 0 1-28 0z'/%3E%3Cpath fill='%23fff' d='M28 0h28v18a14 12 0 0 1-28 0z'/%3E%3C/svg%3E") round 0 0 / 56px 30px;
+  background-repeat: round no-repeat;
+  filter: drop-shadow(0 3px 2px rgb(27 58 107 / 0.28));
+}
+.notebook {
+  --grid: color-mix(in srgb, var(--blue-200) 70%, transparent);
+  background: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px), var(--paper);
+  background-size: 18px 18px;
+  box-shadow: 0 5px 16px rgb(70 45 15 / 0.32);
+}
+.notebook::before {
+  content: '';
+  position: absolute;
+  inset: -9px 12px auto;
+  height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='24'%3E%3ClinearGradient id='a'%3E%3Cstop stop-color='%23748190'/%3E%3Cstop offset='.5' stop-color='%23f2f5f8'/%3E%3Cstop offset='1' stop-color='%23748190'/%3E%3C/linearGradient%3E%3Crect x='11.5' width='7' height='22' rx='3.5' fill='url(%23a)'/%3E%3C/svg%3E") round 0 0 / 30px 24px;
+  background-repeat: round no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -68,4 +123,14 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* small to the eye, still 44px for a thumb: an invisible frame above and below the button */
+.tap {
+  position: relative;
+}
+.tap::after {
+  content: '';
+  position: absolute;
+  inset: calc((100% - 44px) / 2) 0;
 }

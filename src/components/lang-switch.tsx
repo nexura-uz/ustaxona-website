@@ -28,11 +28,11 @@ export function LangSwitch({ lang }: { lang: Lang }) {
 // the same switch before the address is known (the server's first HTML): plain links to the twin pages
 export function LangLinks({ lang, hrefs }: { lang: Lang; hrefs: Record<Lang, string> }) {
   return (
-    <div className="flex rounded-lg bg-tint p-0.5 text-sm font-bold">
+    <div className="flex h-9 rounded-lg border-2 border-ink bg-surface text-sm font-bold">
       {(['uz', 'ru'] as const).map((l) => (
         <Link key={l} href={hrefs[l]} hrefLang={l} aria-current={l === lang ? 'true' : undefined}
           aria-label={l === 'uz' ? 'Oʻzbekcha' : 'Русский'}
-          className="flex h-9 min-w-11 items-center justify-center rounded-md px-2 text-muted aria-[current=true]:bg-surface aria-[current=true]:text-ink aria-[current=true]:shadow-sm">
+          className="tap flex min-w-9 items-center first:rounded-l-md last:rounded-r-md justify-center px-2 text-ink -outline-offset-4 hover:bg-tint aria-[current=true]:bg-ink aria-[current=true]:text-white">
           {l.toUpperCase()}
         </Link>
       ))}

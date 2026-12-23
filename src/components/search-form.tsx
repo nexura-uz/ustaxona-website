@@ -55,23 +55,23 @@ export function PlacePicker({ lang, regions, picked, withShops }: { lang: Lang; 
   const has = (d: { id: number }) => !withShops || withShops.includes(d.id)
   const full = region?.districts.filter(has) ?? []
   const empty = region?.districts.filter((d) => !has(d)) ?? []
-  const item = 'flex min-h-12 items-center rounded-lg px-3 text-left font-medium hover:bg-tint'
+  const item = 'flex min-h-11 items-center rounded-lg px-3 text-left font-medium hover:bg-tint'
 
   return (
     <div className="relative min-w-0 flex-1">
       {pending && <span data-pending hidden />}
       <button type="button" aria-expanded={open} onClick={() => { setRegion(current); setOpen(true) }}
-        className="flex h-12 w-full items-center gap-2 rounded-[14px] border border-[#c3d2d7] bg-surface px-3 text-left font-semibold hover:border-accent">
-        <MapPin className="size-5 flex-none text-accent" aria-hidden />
+        className="tap flex h-10 w-full items-center gap-2 rounded-lg bg-surface px-3 shadow-[0_1px_3px_rgb(27_58_107/0.3)] text-left text-[15px] font-semibold hover:bg-tint">
+        <MapPin className="size-4.5 flex-none" aria-hidden />
         <span className="sr-only">{t.place}: </span>
         <span className="min-w-0 flex-1 truncate">{district ? name(district) : t.whole(name(current))}</span>
-        <ChevronDown className="size-5 flex-none text-muted" aria-hidden />
+        <ChevronDown className="size-4.5 flex-none" aria-hidden />
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-40 bg-ink/30 md:bg-transparent" onClick={() => setOpen(false)} aria-hidden />
           <div ref={panel} role="dialog" aria-label={t.place}
-            className="fixed inset-x-0 bottom-0 z-50 flex max-h-[80vh] flex-col rounded-t-2xl bg-surface shadow-xl md:absolute md:inset-x-auto md:top-14 md:bottom-auto md:left-0 md:max-h-[60vh] md:w-[26rem] md:rounded-xl">
+            className="fixed inset-x-0 bottom-0 z-50 flex max-h-[80vh] flex-col rounded-t-2xl bg-surface shadow-xl md:absolute md:inset-x-auto md:top-12 md:bottom-auto md:left-0 md:max-h-[60vh] md:w-[26rem] md:rounded-xl">
             <div className="flex items-center gap-2 border-b border-line px-3 py-2">
               {region ? (
                 <button type="button" onClick={() => setRegion(null)} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold text-accent hover:bg-tint">
@@ -136,11 +136,11 @@ export function NearButton({ lang, picked }: { lang: Lang; picked: Picked }) {
     <>
       {pending && <span data-pending hidden />}
       <button type="button" onClick={find} disabled={state === 'locating'} aria-pressed={picked.sort === 'near'}
-        className="inline-flex h-12 flex-none items-center gap-2 rounded-[14px] border border-[#c3d2d7] bg-surface px-3 font-semibold text-accent hover:border-accent disabled:opacity-60 aria-pressed:bg-tint">
-        <LocateFixed className="size-5" aria-hidden />
+        className="tap inline-flex h-10 flex-none items-center gap-2 rounded-lg bg-surface px-3 shadow-[0_1px_3px_rgb(27_58_107/0.3)] text-[15px] font-semibold hover:bg-tint disabled:opacity-60 aria-pressed:bg-ink aria-pressed:text-white">
+        <LocateFixed className="size-4.5" aria-hidden />
         {state === 'locating' ? <span>{t.locating}</span> : <><span className="md:hidden">{t.nearShort}</span><span className="hidden md:inline">{t.near}</span></>}
       </button>
-      {state === 'failed' && <p role="alert" className="basis-full text-sm text-[#b3261e]">{t.noLocation}</p>}
+      {state === 'failed' && <p role="alert" className="basis-full text-sm font-semibold">{t.noLocation}</p>}
     </>
   )
 }
@@ -155,7 +155,7 @@ export function SortTabs({ lang, picked }: { lang: Lang; picked: Picked }) {
         const on = picked.sort === s
         return (
           <Link key={s} href={href(searchPath(lang), picked, { sort: s })} replace scroll={false} aria-current={on ? 'true' : undefined}
-            className={`inline-flex h-8 flex-none items-center rounded-[12px] px-3 text-sm whitespace-nowrap transition-colors pointer-coarse:h-10 has-data-pending:bg-surface has-data-pending:text-ink ${on ? 'bg-surface font-semibold text-ink shadow-xs group-has-data-pending/sorts:not-has-data-pending:bg-transparent group-has-data-pending/sorts:not-has-data-pending:text-muted' : 'text-muted hover:text-ink'}`}>
+            className={`inline-flex h-8 tap flex-none items-center rounded-[12px] px-3 text-sm whitespace-nowrap transition-colors has-data-pending:bg-surface has-data-pending:text-ink ${on ? 'bg-surface font-semibold text-ink shadow-xs group-has-data-pending/sorts:not-has-data-pending:bg-transparent group-has-data-pending/sorts:not-has-data-pending:text-muted' : 'text-muted hover:text-ink'}`}>
             {t.sorts[s]}<Pending />
           </Link>
         )
